@@ -25,14 +25,17 @@ self.addEventListener('fetch', function (e) {
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
 
-  /* 화면 이동은 네트워크를 먼저, 실패하면 캐시된 index.html */
-  if (req.mode === 'navigate') {
+  /* 화면 이동과 앱 설정 파일은 네트워크를 먼저, 실패하면 캐시 */
+  if (req.mode === 'navigate' || url.pathname.endsWith('/manifest.webmanifest')) {
     e.respondWith(
       fetch(req).then(function (res) {
         const copy = res.clone();
-        caches.open(CACHE).then(function (c) { c.put('./index.html', copy); });
+        const key = req.mode === 'navigate' ? './index.html' : req;
+        caches.open(CACHE).then(function (c) { c.put(key, copy); });
         return res;
-      }).catch(function () { return caches.match('./index.html'); })
+      }).catch(function () {
+        return caches.match(req.mode === 'navigate' ? './index.html' : req);
+      })
     );
     return;
   }
