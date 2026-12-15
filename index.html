@@ -1,11 +1,19 @@
-<!-- 도화 만세력 PC · 단일 파일 오프라인 빌드 · 2026-12-16 01:30 · 외부 의존성 없음 -->
+<!-- 도화 만세력 PC · 단일 파일 오프라인 빌드 · 2026-12-16 02:00 · 외부 의존성 없음 -->
 <!DOCTYPE html>
 <html lang="ko" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>도화 만세력 · PC</title>
-<meta name="description" content="도화 만세력 PC — 사주팔자 만세력 계산과 해석. 인터넷 연결 없이 브라우저에서 바로 실행됩니다.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>도화 만세력</title>
+<meta name="description" content="도화 만세력 — 생년월일시로 사주 명식과 일주, 대운·세운을 바로 확인하는 만세력. 계산은 모두 브라우저 안에서 이뤄집니다.">
+<!-- PWA: 홈 화면에 추가(앱처럼 설치) -->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1e1b18">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="도화 만세력">
+<link rel="apple-touch-icon" href="icon-192.png">
 <style>
 :root {
   --bg: #fbf8f2;
@@ -480,6 +488,120 @@ table.tbl td.center { text-align: center; }
   .grid.c2 { grid-template-columns: 1fr; }
 }
 
+/* ================= 모바일 (<=960px) =================
+   PC(>=1024px) 화면은 위 규칙 그대로 두고, 손안 화면(360~430px)에서만 다시 잡는다.
+   - 입력 패널은 접었다 펼 수 있게(기본은 펼침, 명식 보기 뒤 자동 접힘)
+   - 명식표·대운·세운·월운 띠는 칸을 좁히지 않고 가로 스크롤(scroll-snap)
+   - 탭 줄은 화면 위에 붙여 두어 아래로 내려가도 탭 전환이 되게
+   ================================================================== */
+.brand .brand-text { min-width: 0; }
+.brand .brand-toggle { display: none; margin-left: auto; white-space: nowrap; }
+.strip-swipe-hint { display: none; }
+body.input-collapsed .sidebar-scroll { display: none; }
+
+@media (max-width: 960px) {
+  body { font-size: 13.5px; }
+
+  /* 머리 · 입력 패널 */
+  .brand { padding: 11px 13px 10px; gap: 8px; }
+  .brand .seal { width: 30px; height: 30px; font-size: 15px; border-radius: 8px; }
+  .brand h1 { font-size: 17px; }
+  .brand p { display: none; }
+  .brand .brand-toggle { display: inline-block; }
+  .sidebar { border-right: 0; border-bottom: 1px solid var(--border); }
+  .sidebar-scroll { padding: 0 13px 14px; }
+  .panel { padding: 13px 13px 14px; margin-bottom: 12px; border-radius: 12px; }
+  .panel-title h2 { font-size: 13px; }
+  .row { gap: 7px; }
+  .btn { padding: 9px 12px; }
+  .mini-note { font-size: 11px; }
+
+  /* 본문 — 한 줄로 쌓기 */
+  .grid.c2, .grid.c3 { grid-template-columns: 1fr; }
+  .card { padding: 14px 13px; border-radius: 12px; }
+  .card h3 { font-size: 14px; }
+  h2.sec-title { font-size: 14.5px; }
+  .kv .rowk { font-size: 12.5px; }
+  .kv .rowk .k { min-width: 72px; }
+
+  /* 상단 바: who + 공유·테마 한 줄, 칩은 아래 줄 가로 스크롤 */
+  .topbar { flex-wrap: wrap; gap: 7px 10px; padding: 10px 13px; }
+  .topbar .who { flex: 1 1 auto; min-width: 0; }
+  .topbar .who h2 { font-size: 16px; }
+  .topbar .who .meta { font-size: 11px; }
+  .topbar .spacer { display: none; }
+  .chips { order: 3; flex: 1 0 100%; flex-wrap: nowrap; overflow-x: auto; padding-bottom: 2px; }
+  .chip { font-size: 11px; }
+  .topbar .btn.tiny { padding: 5px 9px; white-space: nowrap; }
+
+  .tabs { position: sticky; top: 0; z-index: 20; padding: 0 10px; box-shadow: 0 1px 0 var(--border); }
+  .tabs button { padding: 11px 10px 9px; font-size: 12.5px; }
+  .workspace { padding: 14px 12px 72px; }
+
+  /* 명식표 — 안쪽 스크롤 대신 페이지와 함께 흐르고, 띠만 옆으로 */
+  #chartHost { padding: 12px 12px 0; max-height: none; overflow: visible; }
+  .chart-panel { padding: 12px 12px 10px; margin-bottom: 12px; border-radius: 12px; }
+  .chart-head { margin-bottom: 8px; }
+  .chart-head h3 { font-size: 13px; }
+  .chart-head .legend { display: none; }
+  .chart-strip { gap: 6px; padding-bottom: 6px; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; }
+  .chart-strip > .pcol, .chart-strip .fortune-group .pcol { scroll-snap-align: start; }
+  .chart-strip > .pcol { flex: 0 0 98px; min-width: 98px; padding: 7px 6px 8px; }
+  .chart-strip .fortune-group .pcol { width: 78px; }
+  .chart-strip .fortune-group .pcol .cell .hanja { font-size: 18px; }
+  .chart-foot { font-size: 11px; gap: 4px 10px; }
+  .strip-swipe-hint {
+    display: block; margin: 6px 1px 2px; font-size: 11px; color: var(--faint);
+  }
+  .strip-swipe-hint b { color: var(--brass); font-weight: 700; }
+
+  /* 대운 · 세운 · 월운 띠 */
+  .luck-card { padding: 13px 12px 12px; }
+  .luck-head { flex-wrap: wrap; gap: 2px 8px; }
+  .luck-head .lk { font-size: 12.5px; }
+  .luck-head .lk-meta { font-size: 11px; }
+  .row-luck { gap: 3px; }
+  .row-luck.w12 { gap: 2px; }
+  .lcell { padding: 5px 1px 6px; border-radius: 7px; }
+  .lcell .hz b { font-size: 17px; }
+  .row-luck.w12 .lcell .hz b { font-size: 14.5px; }
+  .lcell .age, .lcell .yr, .lcell .kr, .lcell .tg { font-size: 8.5px; letter-spacing: -.02em; }
+  .row-luck.w12 .lcell .age, .row-luck.w12 .lcell .yr, .row-luck.w12 .lcell .kr, .row-luck.w12 .lcell .tg { font-size: 8px; }
+  .luck-cap { font-size: 12px; }
+
+  /* 표는 좁은 화면에서 가로 스크롤 */
+  table.tbl { display: block; overflow-x: auto; white-space: nowrap; }
+  table.tbl td { white-space: normal; min-width: 54px; }
+
+  /* 일진달력 — 7칸 유지, 잔글씨는 줄임 */
+  .cal-grid { gap: 3px; }
+  .cal-cell { min-height: 62px; padding: 4px 4px 3px; gap: 1px; border-radius: 8px; }
+  .cal-cell .d { font-size: 11.5px; }
+  .cal-cell .d .term { font-size: 8px; padding: 0 4px; }
+  .cal-cell .lunar { font-size: 8.5px; }
+  .cal-cell .gj { font-size: 12px; letter-spacing: 0; }
+  .cal-cell .tg { font-size: 8.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cal-cell .tag { display: none; }
+
+  /* 해석 탭 좌측 목록은 접히도록 */
+  .interp-layout { gap: 12px; }
+  .interp-nav { position: static; max-height: none; }
+  .article h2 { font-size: 19px; }
+  .article section p { font-size: 13px; line-height: 1.75; }
+
+  .report { max-height: 65vh; font-size: 12.5px; }
+  .toast { bottom: calc(18px + env(safe-area-inset-bottom)); font-size: 12.5px; }
+}
+
+/* 아주 좁은 화면(360px대) */
+@media (max-width: 400px) {
+  .chart-strip > .pcol { flex: 0 0 92px; min-width: 92px; }
+  .chart-strip .fortune-group .pcol { width: 72px; }
+  .tabs button { padding: 10px 9px 8px; font-size: 12px; }
+  .cal-cell { min-height: 56px; }
+  .cal-cell .gj { font-size: 11px; }
+} 
+
 </style>
 </head>
 <body>
@@ -487,12 +609,13 @@ table.tbl td.center { text-align: center; }
   <aside class="sidebar">
     <div class="brand">
       <div class="seal">桃</div>
-      <div>
+      <div class="brand-text">
         <h1>도화 만세력</h1>
         <p>PC · DESKTOP EDITION</p>
       </div>
+      <button type="button" class="btn ghost tiny brand-toggle" id="btnInputToggle" aria-controls="sidebarScroll" aria-expanded="true">입력 접기</button>
     </div>
-    <div class="sidebar-scroll">
+    <div class="sidebar-scroll" id="sidebarScroll">
       <div class="panel">
         <div class="panel-title"><h2>생년월일시 입력</h2><span class="hint">100% 로컬 계산</span></div>
         <div class="field">
@@ -572,6 +695,7 @@ table.tbl td.center { text-align: center; }
       <div class="who" id="topbarWho"></div>
       <div class="spacer"></div>
       <div class="chips" id="topbarChips"></div>
+      <button class="btn ghost tiny" id="btnShare" title="이 만세력 주소를 다른 폰·사람에게 보내기">공유</button>
       <button class="btn ghost tiny" id="btnTheme">☾ 어둡게</button>
     </header>
     <div id="chartHost"></div>
@@ -5934,6 +6058,8 @@ var DOHWA_JWABEOP = {
     html += pillarColumn(r.monthPillar, 'month', '月柱');
     html += pillarColumn(r.yearPillar, 'year', '年柱');
     html += '</div>';
+    /* 좁은 화면에서만 보이는 안내 — 띠가 옆으로 이어진다는 것을 알려 준다 */
+    html += '<div class="strip-swipe-hint">손가락으로 <b>옆으로 넘기면</b> 원국 사주까지 이어집니다</div>';
 
     html += '<div class="chart-foot">';
     html += '<span>양력 <b>' + fmtSolar(r.solarDate) + '</b> ' + (r.input.isTimeUnknown ? '(시간 미상)' : fmtTimeT(r.solarTime)) + '</span>';
@@ -5955,7 +6081,7 @@ var DOHWA_JWABEOP = {
     var r = S.result;
     var who = $('topbarWho'), chips = $('topbarChips');
     if (!r) {
-      who.innerHTML = '<h2>도화 만세력</h2><span class="meta">왼쪽에서 생년월일을 입력하고 조회하세요</span>';
+      who.innerHTML = '<h2>도화 만세력</h2><span class="meta">생년월일시를 입력하고 ‘명식 보기’를 누르세요</span>';
       chips.innerHTML = '';
       return;
     }
@@ -6746,8 +6872,9 @@ var DOHWA_JWABEOP = {
     $('btnCalc').addEventListener('click', function () {
       syncInputFromForm();
       recalc(false);
+      showResultOnMobile();
     });
-    $('f-name').addEventListener('keydown', function (e) { if (e.key === 'Enter') { syncInputFromForm(); recalc(false); } });
+    $('f-name').addEventListener('keydown', function (e) { if (e.key === 'Enter') { syncInputFromForm(); recalc(false); showResultOnMobile(); } });
     $('btnReset').addEventListener('click', function () {
       S.input = defaultInput();
       fillFormFromInput();
@@ -6764,11 +6891,83 @@ var DOHWA_JWABEOP = {
       applyTheme();
       try { localStorage.setItem(STORE_THEME, S.dark ? 'dark' : 'light'); } catch (e) { }
     });
+    var shareBtn = $('btnShare');
+    if (shareBtn) shareBtn.addEventListener('click', shareApp);
+    var inputToggle = $('btnInputToggle');
+    if (inputToggle) inputToggle.addEventListener('click', function () {
+      setInputCollapsed(!document.body.classList.contains('input-collapsed'));
+    });
   }
 
   function applyTheme() {
     document.documentElement.setAttribute('data-theme', S.dark ? 'dark' : 'light');
     $('btnTheme').textContent = S.dark ? '☀ 밝게' : '☾ 어둡게';
+  }
+
+  /* ---------------- 공유 ---------------- */
+  /* 받는 사람도 설치 없이 바로 열고, 원하면 자기 폰 홈 화면에 앱으로 깔 수 있는 주소 */
+  var SHARE_URL = 'https://mr2410-kod.github.io/github.io/';
+  var SHARE_DATA = {
+    title: '도화 만세력',
+    text: '생년월일시로 사주 명식과 일주, 대운·세운을 바로 확인해 보세요.',
+    url: SHARE_URL
+  };
+
+  function shareApp() {
+    /* 휴대폰은 OS 공유 시트(카톡·문자·메일), 미지원 브라우저·PC는 주소 복사 */
+    if (navigator.share) {
+      var p = navigator.share(SHARE_DATA);
+      if (p && typeof p.catch === 'function') {
+        p.catch(function (err) { if (!err || err.name !== 'AbortError') copyShareUrl(); });
+      }
+      return;
+    }
+    copyShareUrl();
+  }
+
+  function copyShareUrl() {
+    var done = function () { toast('주소가 복사되었어요'); };
+    var fallback = function () {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = SHARE_URL;
+        ta.setAttribute('readonly', 'readonly');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand && document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (ok) { done(); return; }
+      } catch (e) { }
+      toast('주소를 복사하지 못했어요 — ' + SHARE_URL);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(SHARE_URL).then(done, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  /* ---------------- 모바일: 입력 패널 접기 ---------------- */
+  function isNarrow() {
+    return typeof window !== 'undefined' && window.matchMedia &&
+      window.matchMedia('(max-width: 960px)').matches;
+  }
+  function setInputCollapsed(collapsed) {
+    document.body.classList.toggle('input-collapsed', !!collapsed);
+    var b = $('btnInputToggle');
+    if (b) {
+      b.textContent = collapsed ? '입력 열기' : '입력 접기';
+      b.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+    }
+  }
+  /* 모바일에서 명식이 나오면 입력칸을 접고 결과 맨 위로 올려 준다 */
+  function showResultOnMobile() {
+    if (!isNarrow() || !S.result) return;
+    setInputCollapsed(true);
+    try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
   }
 
   /* ---------------- saved profiles ---------------- */
@@ -6943,6 +7142,16 @@ var DOHWA_JWABEOP = {
   else boot();
 })();
 
+</script>
+<script>
+/* PWA 서비스 워커 — http(s)로 열렸을 때만 등록한다(file:// 단일 파일에서는 조용히 건너뜀) */
+(function () {
+  if (!('serviceWorker' in navigator)) return;
+  if (!location.protocol.startsWith('http')) return;
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () { });
+  });
+})();
 </script>
 </body>
 </html>
