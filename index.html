@@ -1,4 +1,4 @@
-<!-- 도화 만세력 PC · 단일 파일 오프라인 빌드 · 2026-12-16 01:12 · 외부 의존성 없음 -->
+<!-- 도화 만세력 PC · 단일 파일 오프라인 빌드 · 2026-12-16 01:30 · 외부 의존성 없음 -->
 <!DOCTYPE html>
 <html lang="ko" data-theme="light">
 <head>
@@ -433,14 +433,8 @@ table.tbl td.center { text-align: center; }
 .cal-cell .sun { color: var(--primary); }
 .cal-detail { margin-top: 14px; }
 
-/* 12운성·신살 — 궁위를 세로로 읽는 표 (2026-12-16 요청) */
-.stages-v th.rh { white-space: nowrap; width: 54px; color: var(--faint); }
-.stages-v th, .stages-v td { vertical-align: top; }
-.stages-v td.center { text-align: center; }
-.stages-v .sg-hz { display: block; font-family: 'Noto Serif KR', serif; font-size: 15px; letter-spacing: .05em; }
-.stages-v .sg-kr { display: block; font-size: 11px; color: var(--faint); }
+/* 신살 태그 세로 쌓기 (여러 탭에서 공용) */
 .tag-col { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; }
-.stages-v td .tag-col { align-items: center; }
 
 /* 좌법·인종법 — 60갑자 일주 노트 4단계 원문 */
 .jw-head h2 { font-size: 22px; }
@@ -6287,58 +6281,12 @@ var DOHWA_JWABEOP = {
 
   /* ---------------- 12운성 · 신살 ---------------- */
   function renderStages() {
-    /* 2026-12-16 요청: 궁위를 가로로 늘어놓던 표를 세로로 세워 읽는 표로 바꾸고,
-       '원국 4궁 신살 한눈에' 영역은 걷어냈다. */
+    /* 2026-12-16 요청: '궁위별 12운성 · 신살' 표(제목·세로 표 전체)를 걷어내고
+       '일주 점검 — 배우자궁 · 지장간'만 남긴다. 그 절이 첫 절이 되므로 번호도 1. */
     var r = S.result;
-    var cols = [
-      ['시주', 'hour', r.hourPillar],
-      ['일주', 'day', r.dayPillar],
-      ['월주', 'month', r.monthPillar],
-      ['년주', 'year', r.yearPillar],
-      ['대운', 'daeun', currentDaeun() ? currentDaeun().pillar : null],
-      ['세운', 'seun', currentSeun() ? currentSeun().pillar : null],
-      ['월운', 'wolun', currentWolun() ? currentWolun().pillar : null]
-    ];
     var h = '';
-    h += '<h2 class="sec-title"><span class="num">1</span>궁위별 12운성 · 신살</h2>';
-    h += '<div class="card" style="overflow-x:auto"><table class="tbl stages-v"><thead><tr><th class="rh">궁위</th>';
-    cols.forEach(function (c) { h += '<th class="center">' + c[0] + '</th>'; });
-    h += '</tr></thead><tbody>';
 
-    /* 간지 줄 */
-    h += '<tr><th class="rh">간지</th>';
-    cols.forEach(function (c) {
-      var p = c[2];
-      h += '<td class="center">' + (p ? '<span class="sg-hz">' + p.ganjiHanja + '</span><span class="sg-kr">' + p.ganjiHangul + '</span>' : '<span class="mini-note">-</span>') + '</td>';
-    });
-    h += '</tr>';
-
-    /* 12운성 줄 */
-    h += '<tr><th class="rh">12운성</th>';
-    cols.forEach(function (c) {
-      h += '<td class="center">' + (c[2] ? D.STAGES[c[2].twelveStage].hangul : '<span class="mini-note">-</span>') + '</td>';
-    });
-    h += '</tr>';
-
-    /* 신살 줄 — 궁위마다 한 줄로 세워 쌓는다 */
-    h += '<tr><th class="rh">신살</th>';
-    cols.forEach(function (c) {
-      var p = c[2];
-      if (!p) { h += '<td class="center"><span class="mini-note">시주 미상</span></td>'; return; }
-      var tags = A.computeShinsalsForPillar(p, r);
-      var inner = tags.map(function (t) {
-        var cls = t.tone === 'AUSPICIOUS' ? 'ausp' : (t.tone === 'CAUTION' ? 'caut' : '');
-        var idx = regInterp({ kind: 'shinsal', role: c[1], name: t.name, isTwelveShinsal: !!t.isTwelveShinsal });
-        return '<span class="tag ' + cls + '" data-interp-idx="' + idx + '">' + t.name + '</span>';
-      }).join('');
-      h += '<td><div class="tag-col">' + (inner || '<span class="mini-note">—</span>') + '</div></td>';
-    });
-    h += '</tr>';
-    h += '</tbody></table>';
-    h += '<p class="mini-note" style="margin:10px 0 0">칸마다 위에서 아래로 읽습니다 — 간지 · 12운성 · 신살.</p>';
-    h += '</div>';
-
-    h += '<h2 class="sec-title"><span class="num">2</span>일주 점검 — 배우자궁 · 지장간</h2>';
+    h += '<h2 class="sec-title"><span class="num">1</span>일주 점검 — 배우자궁 · 지장간</h2>';
     h += '<div class="grid c2">';
     h += '<div class="card"><h3>배우자궁과 인연</h3><p style="white-space:pre-wrap;margin:6px 0 0">' + esc(I.spousePalaceSection(r.dayPillar)) + '</p></div>';
     h += '<div class="card"><h3>일주 12운성 · 12신살 활용</h3><p style="white-space:pre-wrap;margin:6px 0 0">' +
