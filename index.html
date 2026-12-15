@@ -1,4 +1,4 @@
-<!-- 도화 만세력 PC · 단일 파일 오프라인 빌드 · 2026-12-08 16:39 · 외부 의존성 없음 -->
+<!-- 도화 만세력 PC · 단일 파일 오프라인 빌드 · 2026-12-16 00:24 · 외부 의존성 없음 -->
 <!DOCTYPE html>
 <html lang="ko" data-theme="light">
 <head>
@@ -334,6 +334,54 @@ h2.sec-title .num {
 
 .fortune-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
 .fortune-bar .lab { font-size: 11.5px; color: var(--faint); font-weight: 700; min-width: 34px; }
+
+/* ---------- 운의 흐름 · 대운·세운·월운 띠 (미니 만세력 표기: 오른쪽이 첫 대운) ---------- */
+.luck-card { padding: 14px 15px 13px; }
+.luck-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 0 1px 7px; }
+.luck-head .lk { font-family: 'Noto Serif KR', 'Nanum Myeongjo', serif; font-size: 13.5px; font-weight: 700; letter-spacing: .1em; color: var(--brass); }
+.luck-head .lk em { font-style: normal; margin-left: 4px; font-size: 10px; font-weight: 600; letter-spacing: .02em; color: var(--faint); }
+.luck-head .lk-meta { font-size: 11.5px; color: var(--muted); text-align: right; letter-spacing: .01em; }
+.luck-head .lk-meta b { color: var(--ink); font-weight: 700; }
+.luck-head.sub { margin-top: 14px; }
+.row-luck { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; }
+.row-luck.w12 { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3px; }
+.lcell {
+  display: block; min-width: 0; overflow: hidden; text-align: center; cursor: pointer;
+  padding: 6px 2px 7px; border: 1px solid var(--border); border-radius: 8px;
+  background: var(--card); color: var(--ink); font-family: inherit;
+  transition: border-color .12s, background .12s;
+}
+.lcell:hover { border-color: var(--border-strong); background: var(--bg-2); }
+.lcell .age, .lcell .yr {
+  display: block; font-size: 9.5px; line-height: 1.2; color: var(--muted);
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.lcell .hz { display: block; margin-top: 2px; font-family: 'Noto Serif KR', 'Nanum Myeongjo', serif; }
+.lcell .hz b { font-weight: 600; font-size: 19px; line-height: 1.12; }
+.lcell .kr { display: block; font-size: 9.5px; line-height: 1.2; color: var(--faint); white-space: nowrap; }
+.lcell .tg { display: block; font-size: 9.5px; line-height: 1.3; color: var(--muted); white-space: nowrap; }
+.row-luck.w12 .lcell .hz b { font-size: 16px; }
+.row-luck.w12 .lcell .age, .row-luck.w12 .lcell .yr, .row-luck.w12 .lcell .kr, .row-luck.w12 .lcell .tg { font-size: 8.5px; }
+.lcell.on { border-color: var(--brass); background: var(--brass-soft); }
+.lcell.on .age, .lcell.on .yr { color: var(--brass); font-weight: 700; }
+.lcell.on .tg { color: var(--ink); }
+.luck-cap { margin-top: 9px; font-size: 12px; line-height: 1.6; color: var(--muted); }
+.luck-cap b { color: var(--ink); font-weight: 700; }
+.luck-cap .hz { font-family: 'Noto Serif KR', 'Nanum Myeongjo', serif; font-size: 14px; color: var(--ink); margin-right: 2px; }
+.luck-cap .hz b { font-size: 14px; }
+.luck-hint { margin-top: 7px; font-size: 11px; line-height: 1.5; color: var(--faint); }
+/* 오행 글자색 (금은 바탕에서도 보이도록 먹색) */
+.oh-0 { color: var(--el0-ink); }
+.oh-1 { color: var(--el1-ink); }
+.oh-2 { color: var(--el2-ink); }
+.oh-3 { color: var(--el3-ink); }
+.oh-4 { color: var(--el4-ink); }
+@media (min-width: 1280px) {
+  .lcell .hz b { font-size: 22px; }
+  .row-luck.w12 .lcell .hz b { font-size: 18px; }
+  .lcell .age, .lcell .yr, .lcell .kr, .lcell .tg { font-size: 10.5px; }
+  .row-luck.w12 .lcell .age, .row-luck.w12 .lcell .yr, .row-luck.w12 .lcell .kr, .row-luck.w12 .lcell .tg { font-size: 9.5px; }
+}
 
 table.tbl { width: 100%; border-collapse: collapse; font-size: 12.3px; }
 table.tbl th, table.tbl td { border-bottom: 1px solid var(--border); padding: 7px 8px; text-align: left; vertical-align: top; }
@@ -1568,9 +1616,9 @@ table.tbl td.center { text-align: center; }
     var defaultDaeunIndex = findDaeunIndexForAge(daeunList, currentKoreanAge);
     if (defaultDaeunIndex < 0) defaultDaeunIndex = 0;
 
-    // 세운
+    // 세운 — 마지막(10번째) 대운의 마지막 해까지 넣어 둔다(대운 10개 모두 세운 10칸이 채워지도록)
     var seunStartYear = solarDate.year;
-    var seunEndYear = Math.max(solarDate.year + 100, referenceYear + 10);
+    var seunEndYear = Math.max(solarDate.year + 110, referenceYear + 10);
     var seunList = [];
     for (var yr = seunStartYear; yr <= seunEndYear; yr++) {
       seunList.push({
@@ -5564,7 +5612,8 @@ table.tbl td.center { text-align: center; }
   var STORE_THEME = 'dohwa.manseryeok.pc.theme.v1';
 
   var TABS = [
-    { key: 'wonkuk', label: '원국·합충' },
+    /* '원국·합충' 탭은 명식표 바로 아래 줄에서 지워 달라는 요청(2026-12-16)으로 목록에서 빼 둔다.
+       되살리려면 { key: 'wonkuk', label: '원국·합충' } 한 줄만 다시 넣으면 된다(renderWonkuk는 그대로 있음). */
     { key: 'eumyang', label: '음양오행' },
     { key: 'flow', label: '운의 흐름' },
     { key: 'gyeokguk', label: '격국론' },
@@ -5581,7 +5630,7 @@ table.tbl td.center { text-align: center; }
     daeunIndex: 0,
     seunYear: 0,
     wolunMonth: 12,
-    tab: 'wonkuk',
+    tab: 'eumyang',
     interp: null,
     iljin: { year: 0, month: 0, day: 0 },
     saved: [],
@@ -5783,14 +5832,15 @@ table.tbl td.center { text-align: center; }
     if (!r) return '';
     var daeun = currentDaeun(), seun = currentSeun(), wolun = currentWolun();
     var html = '<div class="chart-panel">';
-    html += '<div class="chart-head"><h3>사주 명식표 <span class="mini-note">· 우측 년주 → 좌측 시주, 맨 왼쪽은 선택된 대운·세운·월운</span></h3>' +
+    html += '<div class="chart-head"><h3>사주 명식표 <span class="mini-note">· 우측 년주 → 좌측 시주, 그 왼쪽으로 대운 → 세운 → 월운 (오른쪽에서 왼쪽으로)</span></h3>' +
       '<div class="legend"><span>천간·지지를 누르면 해석</span><span>·</span><span>신살·지장간도 눌러 보세요</span></div></div>';
     html += '<div class="chart-strip">';
 
+    /* 선택된 운 — 원국(시·일·월·년)과 같은 방향(오른쪽 → 왼쪽)으로 대운 · 세운 · 월운을 놓는다 */
     html += '<div class="fortune-group">';
-    html += pillarColumn(daeun ? daeun.pillar : null, 'daeun', daeun ? (daeun.startAge + '~' + daeun.endAge + '세') : '', '');
-    html += pillarColumn(seun ? seun.pillar : null, 'seun', seun ? (seun.year + '년') : '');
     html += pillarColumn(wolun ? wolun.pillar : null, 'wolun', wolun ? (wolun.month + '월') : '');
+    html += pillarColumn(seun ? seun.pillar : null, 'seun', seun ? (seun.year + '년') : '');
+    html += pillarColumn(daeun ? daeun.pillar : null, 'daeun', daeun ? (daeun.startAge + '~' + daeun.endAge + '세') : '', '');
     html += '</div>';
     html += '<div class="divider"></div>';
     html += pillarColumn(r.hourPillar, 'hour', '時柱');
@@ -6026,28 +6076,70 @@ table.tbl td.center { text-align: center; }
   }
 
   /* ---------------- 운의 흐름 ---------------- */
+  /* 대운·세운·월운 띠 — 도화 미니 만세력 표기. 오른쪽 끝이 첫 대운/첫해/1월이고 왼쪽으로 갈수록 나중이다. */
   function fortuneSelectors() {
     var r = S.result;
-    var h = '<div class="card pad-sm" style="margin-bottom:14px">';
-    h += '<div class="fortune-bar"><span class="lab">대운</span><div class="pill-row">';
-    r.daeunList.forEach(function (d, i) {
-      h += '<button class="pill gold ' + (i === S.daeunIndex ? 'on' : '') + '" data-act="daeun" data-i="' + i + '">' +
-        d.pillar.ganjiHangul + '<span class="sub">' + d.startAge + '~' + d.endAge + '세</span></button>';
+    var daeun = currentDaeun(), seun = currentSeun(), wolun = currentWolun();
+    var h = '<div class="card luck-card" style="margin-bottom:14px">';
+
+    /* 대운 10개 */
+    h += '<div class="luck-head"><span class="lk">대운<em>大運</em></span>' +
+      '<span class="lk-meta"><b>' + esc(r.daeunDirectionLabel) + '</b> · ' + r.daeunStartAge + '세에 첫 대운</span></div>';
+    h += '<div class="row-luck">';
+    for (var k = r.daeunList.length - 1; k >= 0; k--) {
+      var du = r.daeunList[k], dp = du.pillar, on1 = (k === S.daeunIndex);
+      h += '<button type="button" class="lcell dcell' + (on1 ? ' on' : '') + '" data-act="daeun" data-i="' + k + '" aria-pressed="' + on1 + '"' +
+        ' title="' + du.startAge + '~' + du.endAge + '세 ' + dp.ganjiHangul + ' 대운">' +
+        '<span class="age">' + du.startAge + '~' + du.endAge + '</span>' +
+        '<span class="hz"><b class="oh-' + dp.stem.el + '">' + dp.stem.hanja + '</b><b class="oh-' + dp.branch.el + '">' + dp.branch.hanja + '</b></span>' +
+        '<span class="kr">' + dp.ganjiHangul + '</span></button>';
+    }
+    h += '</div>';
+
+    /* 세운 — 고른 대운의 10년 */
+    var years = r.seunList.filter(function (s) {
+      return daeun && s.year >= daeun.startYear && s.year <= daeun.endYear;
     });
-    h += '</div></div>';
-    h += '<div class="fortune-bar"><span class="lab">세운</span><div class="pill-row" style="max-height:88px;overflow-y:auto">';
-    r.seunList.forEach(function (s) {
-      h += '<button class="pill ' + (s.year === S.seunYear ? 'on' : '') + '" data-act="seun" data-year="' + s.year + '">' +
-        s.year + '<span class="sub">' + s.pillar.ganjiHangul + '</span></button>';
-    });
-    h += '</div></div>';
+    h += '<div class="luck-head sub"><span class="lk">세운<em>歲運</em></span>' +
+      '<span class="lk-meta">' + (daeun ? '<b>' + daeun.startAge + '~' + daeun.endAge + '세</b> · ' + daeun.startYear + '~' + daeun.endYear + '년' : '-') + '</span></div>';
+    h += '<div class="row-luck">';
+    for (var q = years.length - 1; q >= 0; q--) {
+      var sn = years[q], sp = sn.pillar, on2 = (sn.year === S.seunYear);
+      h += '<button type="button" class="lcell scell' + (on2 ? ' on' : '') + '" data-act="seun" data-year="' + sn.year + '" aria-pressed="' + on2 + '"' +
+        ' title="' + sn.year + '년 ' + sp.ganjiHangul + ' · ' + D.TENGODS[sp.stemTenGod].hangul + '/' + D.TENGODS[sp.branchTenGod].hangul + '">' +
+        '<span class="yr">' + sn.year + '</span>' +
+        '<span class="hz"><b class="oh-' + sp.stem.el + '">' + sp.stem.hanja + '</b><b class="oh-' + sp.branch.el + '">' + sp.branch.hanja + '</b></span>' +
+        '<span class="tg">' + D.TENGODS[sp.stemTenGod].hangul + '</span>' +
+        '<span class="tg">' + D.TENGODS[sp.branchTenGod].hangul + '</span></button>';
+    }
+    h += '</div>';
+    if (seun) {
+      h += '<div class="luck-cap"><span class="hz"><b class="oh-' + seun.pillar.stem.el + '">' + seun.pillar.stem.hanja + '</b> <b class="oh-' + seun.pillar.branch.el + '">' + seun.pillar.branch.hanja + '</b></span> ' +
+        '<b>' + seun.year + '년</b> ' + seun.koreanAge + '세 · 천간 <b>' + D.TENGODS[seun.pillar.stemTenGod].hangul + '</b> · 지지 <b>' + D.TENGODS[seun.pillar.branchTenGod].hangul + '</b> · 12운성 <b>' + D.STAGES[seun.pillar.twelveStage].hangul + '</b></div>';
+    }
+
+    /* 월운 — 12개월 */
     var wlist = wolunList();
-    h += '<div class="fortune-bar"><span class="lab">월운</span><div class="pill-row">';
-    wlist.forEach(function (w) {
-      h += '<button class="pill ' + (w.month === S.wolunMonth ? 'on' : '') + '" data-act="wolun" data-m="' + w.month + '">' +
-        w.month + '월<span class="sub">' + w.pillar.ganjiHangul + '·' + w.solarTermName + '</span></button>';
-    });
-    h += '</div></div>';
+    h += '<div class="luck-head sub"><span class="lk">월운<em>月運</em></span>' +
+      '<span class="lk-meta"><b>' + (S.seunYear || r.defaultSeunYear) + '년</b> · 절기 기준</span></div>';
+    h += '<div class="row-luck w12">';
+    for (var m = wlist.length - 1; m >= 0; m--) {
+      var w = wlist[m], wp = w.pillar, on3 = (w.month === S.wolunMonth);
+      h += '<button type="button" class="lcell wcell' + (on3 ? ' on' : '') + '" data-act="wolun" data-m="' + w.month + '" aria-pressed="' + on3 + '"' +
+        ' title="' + w.month + '월 ' + w.solarTermName + ' ' + wp.ganjiHangul + ' · ' + D.TENGODS[wp.stemTenGod].hangul + '/' + D.TENGODS[wp.branchTenGod].hangul + '">' +
+        '<span class="yr">' + w.month + '월</span>' +
+        '<span class="hz"><b class="oh-' + wp.stem.el + '">' + wp.stem.hanja + '</b><b class="oh-' + wp.branch.el + '">' + wp.branch.hanja + '</b></span>' +
+        '<span class="tg">' + D.TENGODS[wp.stemTenGod].hangul + '</span>' +
+        '<span class="tg">' + D.TENGODS[wp.branchTenGod].hangul + '</span></button>';
+    }
+    h += '</div>';
+    if (wolun) {
+      var wpp = wolun.pillar;
+      h += '<div class="luck-cap"><span class="hz"><b class="oh-' + wpp.stem.el + '">' + wpp.stem.hanja + '</b> <b class="oh-' + wpp.branch.el + '">' + wpp.branch.hanja + '</b></span> ' +
+        '<b>' + wolun.month + '월</b> ' + esc(wolun.solarTermName) + ' ' + esc(wolun.solarTermStartDate) + '부터 · 천간 <b>' + D.TENGODS[wpp.stemTenGod].hangul + '</b> · 지지 <b>' + D.TENGODS[wpp.branchTenGod].hangul + '</b> · 12운성 <b>' + D.STAGES[wpp.twelveStage].hangul + '</b></div>';
+    }
+
+    h += '<div class="luck-hint">오른쪽이 첫 대운이고 왼쪽으로 갈수록 나중입니다. 대운을 눌러 그 10년의 세운을 보고, 세운을 눌러 한 해를, 월운을 눌러 그 달을 짚어 봅니다.</div>';
     h += '</div>';
     return h;
   }
@@ -6783,7 +6875,16 @@ table.tbl td.center { text-align: center; }
       var act = ev.target.closest('[data-act]');
       if (!act) return;
       var a = act.getAttribute('data-act');
-      if (a === 'daeun') { S.daeunIndex = parseInt(act.getAttribute('data-i'), 10); renderAll(); }
+      if (a === 'daeun') {
+        S.daeunIndex = parseInt(act.getAttribute('data-i'), 10);
+        /* 고른 대운 밖을 가리키던 세운은 그 10년 안(올해가 있으면 올해, 없으면 첫해)으로 당긴다 */
+        var duNew = S.result && S.result.daeunList[S.daeunIndex];
+        if (duNew && (S.seunYear < duNew.startYear || S.seunYear > duNew.endYear)) {
+          var nowYear = E.nowKst().year;
+          S.seunYear = (nowYear >= duNew.startYear && nowYear <= duNew.endYear) ? nowYear : duNew.startYear;
+        }
+        renderAll();
+      }
       else if (a === 'seun') { setSeunYear(parseInt(act.getAttribute('data-year'), 10)); renderAll(); }
       else if (a === 'wolun') { S.wolunMonth = parseInt(act.getAttribute('data-m'), 10); renderAll(); }
       else if (a === 'iljin-year') { S.iljin.year = parseInt(act.getAttribute('data-year'), 10); renderAll(); }
