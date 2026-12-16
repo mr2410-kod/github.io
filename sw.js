@@ -1,6 +1,6 @@
-/* 도화 만세력 서비스 워커 — 첫 방문 뒤에는 인터넷이 없어도 열린다.
+/* 만세력 도화 서비스 워커 — 첫 방문 뒤에는 인터넷이 없어도 열린다.
    만세력 계산은 전부 index.html 안에서 이뤄지므로 캐시 파일은 몇 개뿐이다. */
-const CACHE = 'dohwa-manseryeok-v1';
+const CACHE = 'dohwa-manseryeok-v2';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', function (e) {

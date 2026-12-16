@@ -1,6 +1,6 @@
 {
-  "name": "도화 만세력",
-  "short_name": "도화 만세력",
+  "name": "만세력 도화",
+  "short_name": "만세력 도화",
   "description": "생년월일시로 사주 명식과 일주, 대운·세운을 바로 확인하는 만세력. 계산은 모두 브라우저 안에서 이뤄집니다.",
   "lang": "ko",
   "dir": "ltr",
@@ -10,10 +10,28 @@
   "orientation": "any",
   "background_color": "#fbf8f2",
   "theme_color": "#1e1b18",
-  "categories": ["lifestyle", "education"],
+  "categories": [
+    "lifestyle",
+    "education"
+  ],
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }
