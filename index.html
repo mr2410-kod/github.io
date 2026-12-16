@@ -1,4 +1,4 @@
-<!-- 도화 만세력 PC · 단일 파일 오프라인 빌드 · 2026-12-16 11:10 · 외부 의존성 없음 -->
+<!-- 도화 만세력 PC · 단일 파일 오프라인 빌드 · 2026-12-16 11:48 · 외부 의존성 없음 -->
 <!DOCTYPE html>
 <html lang="ko" data-theme="light">
 <head>
@@ -529,7 +529,7 @@ body.input-collapsed .sidebar-scroll { display: none; }
   .kv .rowk { font-size: 12.5px; }
   .kv .rowk .k { min-width: 72px; }
 
-  /* 상단 바: who + 공유·테마 한 줄, 칩은 아래 줄 가로 스크롤 */
+  /* 상단 바: who + 테마 한 줄, 칩은 아래 줄 가로 스크롤 */
   .topbar { flex-wrap: wrap; gap: 7px 10px; padding: 10px 13px; }
   .topbar .who { flex: 1 1 auto; min-width: 0; }
   .topbar .who h2 { font-size: 16px; }
@@ -1170,10 +1170,6 @@ body.input-collapsed .sidebar-scroll { display: none; }
 }
 /* 해석 시트가 열려 있는 동안 뒤 화면은 스크롤하지 않는다 */
 body.sheet-open { overflow: hidden; }
-/* 모바일 상단 바 — '해석' 버튼을 지운 뒤 공유 버튼이 오른쪽 끝에 서도록 */
-@media (max-width: 960px) {
-  .topbar .btn.tiny { margin-left: auto; }
-}
 
 </style>
 </head>
@@ -1188,7 +1184,6 @@ body.sheet-open { overflow: hidden; }
         <p>정통 사주명리 · 대운 · 세운</p>
       </div>
       <div class="brand-actions">
-        <button type="button" class="icon-btn" id="btnShareSide" title="이 만세력 주소 보내기" aria-label="공유">⤴</button>
         <button type="button" class="icon-btn" id="btnThemeSide" data-theme-btn title="밝게/어둡게" aria-label="테마">☾</button>
       </div>
     </div>
@@ -1316,7 +1311,6 @@ body.sheet-open { overflow: hidden; }
       <div class="who" id="topbarWho"></div>
       <div class="spacer"></div>
       <div class="chips" id="topbarChips"></div>
-      <button class="btn ghost tiny" id="btnShare" title="이 만세력 주소를 다른 폰·사람에게 보내기">공유</button>
       <button class="btn ghost tiny topbar-theme" id="btnTheme" data-theme-btn>☾ 어둡게</button>
     </header>
     <div id="chartHost"></div>
@@ -7999,8 +7993,6 @@ var DOHWA_ILJU60 = {
     if ($('importFile')) $('importFile').addEventListener('change', importJson);
     if ($('btnTheme')) $('btnTheme').addEventListener('click', toggleTheme);
     if ($('btnThemeSide')) $('btnThemeSide').addEventListener('click', toggleTheme);
-    if ($('btnShare')) $('btnShare').addEventListener('click', shareApp);
-    if ($('btnShareSide')) $('btnShareSide').addEventListener('click', shareApp);
     if ($('btnBackToInput')) $('btnBackToInput').addEventListener('click', backToInput);
   }
 
@@ -8034,52 +8026,6 @@ var DOHWA_ILJU60 = {
     if (side) {
       side.textContent = S.dark ? '☀' : '☾';
       side.title = S.dark ? '밝게 보기' : '어둡게 보기';
-    }
-  }
-
-  /* ---------------- 공유 ---------------- */
-  /* 받는 사람도 설치 없이 바로 열고, 원하면 자기 폰 홈 화면에 앱으로 깔 수 있는 주소 */
-  var SHARE_URL = 'https://mr2410-kod.github.io/github.io/';
-  var SHARE_DATA = {
-    title: '만세력 도화',
-    text: '생년월일시로 사주 명식과 일주, 대운·세운을 바로 확인해 보세요.',
-    url: SHARE_URL
-  };
-
-  function shareApp() {
-    /* 휴대폰은 OS 공유 시트(카톡·문자·메일), 미지원 브라우저·PC는 주소 복사 */
-    if (navigator.share) {
-      var p = navigator.share(SHARE_DATA);
-      if (p && typeof p.catch === 'function') {
-        p.catch(function (err) { if (!err || err.name !== 'AbortError') copyShareUrl(); });
-      }
-      return;
-    }
-    copyShareUrl();
-  }
-
-  function copyShareUrl() {
-    var done = function () { toast('주소가 복사되었어요'); };
-    var fallback = function () {
-      try {
-        var ta = document.createElement('textarea');
-        ta.value = SHARE_URL;
-        ta.setAttribute('readonly', 'readonly');
-        ta.style.position = 'fixed';
-        ta.style.top = '-1000px';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        var ok = document.execCommand && document.execCommand('copy');
-        document.body.removeChild(ta);
-        if (ok) { done(); return; }
-      } catch (e) { }
-      toast('주소를 복사하지 못했어요 — ' + SHARE_URL);
-    };
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(SHARE_URL).then(done, fallback);
-    } else {
-      fallback();
     }
   }
 
