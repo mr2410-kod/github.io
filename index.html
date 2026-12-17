@@ -1,4 +1,4 @@
-<!-- 도화 만세력 PC · 단일 파일 오프라인 빌드 · 2026-12-17 20:30 · 외부 의존성 없음 -->
+<!-- 도화 만세력 PC · 단일 파일 오프라인 빌드 · 2026-12-17 21:41 · 외부 의존성 없음 -->
 <!DOCTYPE html>
 <html lang="ko" data-theme="light">
 <head>
@@ -1340,6 +1340,72 @@ body.sheet-open { overflow: hidden; }
 }
 @media (max-width: 1024px) {
   .tabs button.tab-puli { margin-right: 8px; }
+}
+
+/* ==================================================================
+   2026-12-17 요청 — 운 띠(대운·세운·월운) 칸 안 순서
+   [연도/나이] → [일주 글자(대운만)] → [천간 십성] → 천간 → 지지 → [지지 십성].
+   천간 십성은 천간 글자 위, 지지 십성은 지지 글자 아래에 붙인다(.hz b는 이미 block).
+   ================================================================== */
+.lcell .tg-stem { margin-top: 1px; }
+.lcell .tg-branch { margin-top: 2px; }
+.lcell .kr { margin: 0 0 1px; }
+
+/* ==================================================================
+   2026-12-17 추가 — '합,충,파,해' 탭
+   천간 합·충, 지지 육합·삼합·방합·육충·육파·육해·형·원진·귀문 조견표.
+   ================================================================== */
+.hc-lead { margin: 0 0 12px; line-height: 1.7; }
+.hc-list { display: flex; flex-direction: column; gap: 8px; }
+.hc-row {
+  display: flex; gap: 12px; align-items: flex-start;
+  padding: 9px 11px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg);
+}
+.hc-key { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 60px; padding: 2px 0; }
+.hc-pair { display: inline-flex; gap: 2px; font-family: 'Noto Serif KR', 'Nanum Myeongjo', serif; }
+.hc-row .hc-pair { display: flex; gap: 3px; }
+.hc-ch { font-size: 21px; font-weight: 600; line-height: 1.05; }
+.hc-arw { font-size: 10px; color: var(--faint); line-height: 1; }
+.hc-el { font-size: 11px; font-weight: 700; color: var(--brass); white-space: nowrap; }
+.hc-body { flex: 1; min-width: 0; }
+.hc-nm { font-size: 12.8px; font-weight: 700; }
+.hc-desc { font-size: 12.2px; margin-top: 3px; line-height: 1.55; }
+.hc-cond { font-size: 11.3px; color: var(--muted); margin-top: 4px; line-height: 1.5; }
+.hc-cond b { color: var(--primary-ink); }
+
+table.tbl.hc-tbl { margin-top: 2px; }
+table.tbl.hc-tbl th { white-space: nowrap; }
+table.tbl.hc-tbl td { vertical-align: middle; }
+table.tbl.hc-tbl td.hc-name { font-weight: 600; white-space: nowrap; }
+table.tbl.hc-tbl td.hc-name .hc-hz { white-space: nowrap; color: var(--muted); font-weight: 600; }
+table.tbl.hc-tbl td.hc-chars { white-space: nowrap; width: 1%; }
+table.tbl.hc-tbl td.hc-chars .hc-pair { gap: 4px; }
+table.tbl.hc-tbl td.hc-chars .hc-ch { font-size: 17px; }
+table.tbl.hc-tbl td.hc-mean { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+.hc-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.hc-chip {
+  display: inline-flex; padding: 4px 8px; border: 1px solid var(--border);
+  border-radius: 8px; background: var(--bg);
+}
+.hc-chip .hc-ch { font-size: 16px; }
+.hc-kv { display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; line-height: 1.55; }
+.hc-kv b { color: var(--primary-ink); }
+.hc-ol { margin: 6px 0 0; padding-left: 18px; font-size: 12.4px; line-height: 1.65; }
+.hc-ol li + li { margin-top: 3px; }
+
+@media (max-width: 640px) {
+  .hc-row { gap: 9px; padding: 8px 9px; }
+  .hc-key { min-width: 48px; }
+  .hc-ch { font-size: 19px; }
+  .hc-nm { font-size: 12.4px; }
+  .hc-desc { font-size: 11.8px; }
+  .hc-cond { font-size: 11px; }
+  table.tbl.hc-tbl { font-size: 11.6px; }
+  table.tbl.hc-tbl th, table.tbl.hc-tbl td { padding: 6px 5px; }
+  table.tbl.hc-tbl td.hc-name { white-space: normal; }
+  table.tbl.hc-tbl td.hc-chars .hc-ch { font-size: 15px; }
+  table.tbl.hc-tbl td.hc-mean { font-size: 11.4px; }
 }
 
 </style>
@@ -9146,6 +9212,9 @@ var DOHWA_SAJU_PULI = {
     /* 2026-12-16 요청: '좌법·인종법'과 '일진달력' 사이에 '60갑자' — 미니앱 '60갑자 일주 노트' 60편 원문 */
     { key: 'ilju60', label: '60갑자' },
     { key: 'iljin', label: '일진달력' },
+    /* 2026-12-17 추가 요청: '일진달력'과 '사주풀이' 사이에 '합,충,파,해' —
+       천간의 합·충과 지지의 합·충·파·해·형·원진·귀문 조견표와 이 원국에 걸린 관계. */
+    { key: 'hapchung', label: '합,충,파,해' },
     /* 2026-12-17 요청: '사주풀이'를 맨 아래(일진달력 바로 밑)에 버튼처럼 둔다.
        명식이 계산된 뒤 그 사주의 일주·오행·십성·격국·올해 운을 사주 공부 노트에 맞춰 풀어 준다. */
     { key: 'sajupuli', label: '사주풀이', cls: 'tab-puli' }
@@ -9771,14 +9840,18 @@ var DOHWA_SAJU_PULI = {
       luckWinNav('daeun', dWin, dCount, ['이전 대운 보기', '다음 대운 보기']) +
       (S.showDaeun ? '<span class="cm-badge">명식표에 표시 중</span>' : '') + '</span></div>';
     h += '<div class="row-luck d8">';
-    /* 왼→오로 그리면 .row-luck의 direction:rtl이 오른쪽 끝을 첫 대운으로 돌려 놓는다 */
+    /* 왼→오로 그리면 .row-luck의 direction:rtl이 오른쪽 끝을 첫 대운으로 돌려 놓는다.
+       2026-12-17 요청 — 칸 안은 위에서부터 [나이] → [일주 글자(한글)] → [천간 십성] →
+       [천간 글자] → [지지 글자] → [지지 십성] 순서. 천간 십성은 천간 글자 위, 지지 십성은 지지 글자 아래. */
     for (var k = dWin; k < dEnd; k++) {
       var du = r.daeunList[k], dp = du.pillar, on1 = (k === S.daeunIndex);
       h += '<button type="button" class="lcell dcell' + (on1 ? ' on' : '') + '" data-act="daeun" data-i="' + k + '" aria-pressed="' + on1 + '"' +
-        ' title="' + du.startAge + '~' + du.endAge + '세 ' + dp.ganjiHangul + ' 대운 · 12운성 ' + D.STAGES[dp.twelveStage].hangul + '">' +
+        ' title="' + du.startAge + '~' + du.endAge + '세 ' + dp.ganjiHangul + ' 대운 · ' + D.TENGODS[dp.stemTenGod].hangul + '/' + D.TENGODS[dp.branchTenGod].hangul + ' · 12운성 ' + D.STAGES[dp.twelveStage].hangul + '">' +
         '<span class="age">' + du.startAge + '~' + du.endAge + '</span>' +
-        '<span class="hz"><b class="oh-' + dp.stem.el + '">' + dp.stem.hanja + '</b><b class="oh-' + dp.branch.el + '">' + dp.branch.hanja + '</b></span>' +
-        '<span class="kr">' + dp.ganjiHangul + '</span></button>';
+        '<span class="kr">' + dp.ganjiHangul + '</span>' +
+        '<span class="tg tg-stem">' + D.TENGODS[dp.stemTenGod].hangul + '</span>' +
+        '<span class="hz"><b class="hz-stem oh-' + dp.stem.el + '">' + dp.stem.hanja + '</b><b class="hz-branch oh-' + dp.branch.el + '">' + dp.branch.hanja + '</b></span>' +
+        '<span class="tg tg-branch">' + D.TENGODS[dp.branchTenGod].hangul + '</span></button>';
     }
     h += '</div>';
 
@@ -9795,14 +9868,15 @@ var DOHWA_SAJU_PULI = {
       luckWinNav('seun', sWin, years.length, ['이전 해 보기', '다음 해 보기']) +
       (S.showSeun ? '<span class="cm-badge">명식표에 표시 중</span>' : '') + '</span></div>';
     h += '<div class="row-luck d10">';
+    /* 2026-12-17 요청 — [연도] → [천간 십성] → [천간] → [지지] → [지지 십성] */
     for (var q = sWin; q < sEnd; q++) {
       var sn = years[q], sp = sn.pillar, on2 = (sn.year === S.seunYear);
       h += '<button type="button" class="lcell scell' + (on2 ? ' on' : '') + '" data-act="seun" data-year="' + sn.year + '" aria-pressed="' + on2 + '"' +
         ' title="' + sn.year + '년 ' + sp.ganjiHangul + ' · ' + D.TENGODS[sp.stemTenGod].hangul + '/' + D.TENGODS[sp.branchTenGod].hangul + ' · 12운성 ' + D.STAGES[sp.twelveStage].hangul + '">' +
         '<span class="yr">' + sn.year + '</span>' +
-        '<span class="hz"><b class="oh-' + sp.stem.el + '">' + sp.stem.hanja + '</b><b class="oh-' + sp.branch.el + '">' + sp.branch.hanja + '</b></span>' +
-        '<span class="tg">' + D.TENGODS[sp.stemTenGod].hangul + '</span>' +
-        '<span class="tg">' + D.TENGODS[sp.branchTenGod].hangul + '</span></button>';
+        '<span class="tg tg-stem">' + D.TENGODS[sp.stemTenGod].hangul + '</span>' +
+        '<span class="hz"><b class="hz-stem oh-' + sp.stem.el + '">' + sp.stem.hanja + '</b><b class="hz-branch oh-' + sp.branch.el + '">' + sp.branch.hanja + '</b></span>' +
+        '<span class="tg tg-branch">' + D.TENGODS[sp.branchTenGod].hangul + '</span></button>';
     }
     h += '</div>';
     if (seun) {
@@ -9822,14 +9896,15 @@ var DOHWA_SAJU_PULI = {
       luckWinNav('wolun', wWin, wlist.length, ['이전 달 보기', '다음 달 보기']) +
       (S.showWolun ? '<span class="cm-badge">명식표에 표시 중</span>' : '') + '</span></div>';
     h += '<div class="row-luck d12">';
+    /* 2026-12-17 요청 — [월] → [천간 십성] → [천간] → [지지] → [지지 십성] */
     for (var m = wWin; m < wEnd; m++) {
       var w = wlist[m], wp = w.pillar, on3 = (w.month === S.wolunMonth);
       h += '<button type="button" class="lcell wcell' + (on3 ? ' on' : '') + '" data-act="wolun" data-m="' + w.month + '" aria-pressed="' + on3 + '"' +
         ' title="' + w.month + '월 ' + w.solarTermName + ' ' + wp.ganjiHangul + ' · ' + D.TENGODS[wp.stemTenGod].hangul + '/' + D.TENGODS[wp.branchTenGod].hangul + ' · 12운성 ' + D.STAGES[wp.twelveStage].hangul + '">' +
         '<span class="yr">' + w.month + '월</span>' +
-        '<span class="hz"><b class="oh-' + wp.stem.el + '">' + wp.stem.hanja + '</b><b class="oh-' + wp.branch.el + '">' + wp.branch.hanja + '</b></span>' +
-        '<span class="tg">' + D.TENGODS[wp.stemTenGod].hangul + '</span>' +
-        '<span class="tg">' + D.TENGODS[wp.branchTenGod].hangul + '</span></button>';
+        '<span class="tg tg-stem">' + D.TENGODS[wp.stemTenGod].hangul + '</span>' +
+        '<span class="hz"><b class="hz-stem oh-' + wp.stem.el + '">' + wp.stem.hanja + '</b><b class="hz-branch oh-' + wp.branch.el + '">' + wp.branch.hanja + '</b></span>' +
+        '<span class="tg tg-branch">' + D.TENGODS[wp.branchTenGod].hangul + '</span></button>';
     }
     h += '</div>';
     if (wolun) {
@@ -10485,6 +10560,263 @@ var DOHWA_SAJU_PULI = {
     return h;
   }
 
+  /* ---------------- 합,충,파,해 ---------------- */
+  /* 2026-12-17 추가 요청 — '일진달력'과 '사주풀이' 사이 탭.
+     글자·오행은 analyzers.js 의 합충형파해 표(STEM_HAP · BRANCH_YUKHAP · SAMHAP_TRIADS · BANGHAP_TRIADS
+     · BRANCH_CHUNG · PA_PAIRS · HAE_PAIRS · HYEONG_PAIRS · WONJIN_PAIRS · GWIMUN_PAIRS)와 같은 값을 쓰고,
+     읽는 법·해설의 톤은 사주 공부 노트(myungri-notes/01_사주기초) 27·28·29·30·32편을 따랐다. */
+  var HC_CH_EL = {};
+  D.STEMS.forEach(function (s) { HC_CH_EL[s.hanja] = s.el; });
+  D.BRANCHES.forEach(function (b) { HC_CH_EL[b.hanja] = b.el; });
+
+  /* '甲己' → 오행 색을 입힌 두 글자 */
+  function hcChars(pair) {
+    return '<span class="hc-pair">' + String(pair).split('').map(function (ch) {
+      var el = HC_CH_EL[ch];
+      return '<b class="hc-ch' + (el == null ? '' : ' oh-' + el) + '">' + ch + '</b>';
+    }).join('') + '</span>';
+  }
+
+  var HC_STEM_HAP = [
+    { pair: '甲己', el: '토(土)', name: '갑기합 · 중정지합(中正之合)',
+      desc: '약속과 신의의 합. 묵묵히 자리를 지키는 믿음으로, 부부·동업 사이의 신뢰와 계약으로 나타납니다.',
+      cond: '월지가 辰·戌·丑·未(토월)이거나 사주에 토가 두 자리 이상일 때' },
+    { pair: '乙庚', el: '금(金)', name: '을경합 · 인의지합(仁義之合)',
+      desc: '서로를 다듬어 단단해지는 의리의 합. 부드러운 을목이 단단한 경금에게 가지런해집니다.',
+      cond: '월지가 巳·酉·丑(금월)이거나 금 기운이 받쳐 줄 때' },
+    { pair: '丙辛', el: '수(水)', name: '병신합 · 위엄지합(威嚴之合)',
+      desc: '뜨거운 태양과 차가운 서리가 만나는 합. 겉은 차갑고 속은 뜨거운 관계로 읽습니다.',
+      cond: '월지가 亥·子·丑(수월)·申·辰일 때' },
+    { pair: '丁壬', el: '목(木)', name: '정임합 · 정과 열정의 합',
+      desc: '촛불과 큰 강물이 만나 애틋하게 얽히는 인연. 가까울수록 정이 깊고 놓기 어렵습니다.',
+      cond: '월지가 寅·卯·辰(목월)·亥일 때' },
+    { pair: '戊癸', el: '화(火)', name: '무계합 · 무정지합(無情之合)',
+      desc: '무뚝뚝하지만 실속 있는, 노력으로 만들어 가는 합. 정은 적어도 생활의 틀은 단단합니다.',
+      cond: '월지가 巳·午·未(화월)·寅일 때' }
+  ];
+
+  var HC_STEM_CHUNG = [
+    ['갑경충(甲庚)', '甲庚', '나무 대 도끼 — 큰 자존심의 정면 대결. 크게 드러나고 크게 부딪힙니다.'],
+    ['을신충(乙辛)', '乙辛', '풀잎 대 가위 — 예민하고 섬세한 갈등. 말과 감정이 오가는 자리에서 생깁니다.'],
+    ['병임충(丙壬)', '丙壬', '태양 대 바다 — 스케일 큰 변화와 이동. 이사·이직·원거리 일로 나타납니다.'],
+    ['정계충(丁癸)', '丁癸', '촛불 대 이슬비 — 조용하지만 오래 아픈 갈등. 가까운 사이일수록 오래 남습니다.']
+  ];
+
+  var HC_YUKHAP = [
+    ['자축합(토)', '子丑', '겨울의 물과 얼음 땅이 만나 봄을 준비합니다. 차갑던 기운이 뭉쳐 새 계절을 여는 짝.'],
+    ['인해합(목)', '寅亥', '서로를 살리는 인연. 해수가 인목을 키우는 합 — 다만 인해는 파이기도 합니다.'],
+    ['묘술합(화)', '卯戌', '뜨거운 정과 불꽃. 안으로 타오르는 열정과 애정으로 읽습니다.'],
+    ['진유합(금)', '辰酉', '단단한 결속과 계약. 틀을 세우고 굳히는 합입니다.'],
+    ['사신합(수)', '巳申', '꼬이고 얽힌 인연. 합이면서 형·파가 겹치는 가장 복잡한 짝입니다.'],
+    ['오미합(화·토)', '午未', '따뜻하고 편안한 정. 흙이 불을 품어 온기를 오래 지니는 합입니다.']
+  ];
+
+  var HC_SAMHAP = [
+    ['목국(木局)', '亥卯未', '생 해 · 왕 묘 · 고 미 — 봄의 기운'],
+    ['화국(火局)', '寅午戌', '생 인 · 왕 오 · 고 술 — 여름의 기운'],
+    ['금국(金局)', '巳酉丑', '생 사 · 왕 유 · 고 축 — 가을의 기운'],
+    ['수국(水局)', '申子辰', '생 신 · 왕 자 · 고 진 — 겨울의 기운']
+  ];
+
+  var HC_BANGHAP = [
+    ['목방(木方) · 봄', '寅卯辰', '동방 · 봄 세 달이 나란히'],
+    ['화방(火方) · 여름', '巳午未', '남방 · 여름 세 달이 나란히'],
+    ['금방(金方) · 가을', '申酉戌', '서방 · 가을 세 달이 나란히'],
+    ['수방(水方) · 겨울', '亥子丑', '북방 · 겨울 세 달이 나란히']
+  ];
+
+  var HC_CHUNG = [
+    ['자오충(子午)', '子午', '물과 불, 겨울과 한여름 — 삶의 방향이 크게 뒤집히는 자리.'],
+    ['축미충(丑未)', '丑未', '젖은 흙과 마른 흙 — 창고가 열리고 닫히는 충. 재물·저장의 변동.'],
+    ['인신충(寅申)', '寅申', '나무와 도끼 — 이동과 변화가 잦습니다. 몸을 쓰는 일이 늘어납니다.'],
+    ['묘유충(卯酉)', '卯酉', '풀과 가위 — 예민한 갈등. 다듬어지고 정리되는 자리이기도 합니다.'],
+    ['진술충(辰戌)', '辰戌', '두 개의 흙 — 자리 다툼. 땅·집·직장의 변동으로 나타납니다.'],
+    ['사해충(巳亥)', '巳亥', '불과 물 — 건강과 변동을 부릅니다. 몸조심과 이동을 함께 봅니다.']
+  ];
+
+  var HC_PA = [
+    ['자유파(子酉)', '子酉', '금생수인데 파 — 도와주려던 사이가 마무리에서 어긋납니다.'],
+    ['축진파(丑辰)', '丑辰', '같은 흙끼리 파 — 쌓아 둔 것이 흔들리고 자리가 틀어집니다.'],
+    ['인해파(寅亥)', '寅亥', '육합이면서 파 — 가까운 사이일수록 틀어질 수 있습니다.'],
+    ['묘오파(卯午)', '卯午', '목생화인데 파 — 열정이 앞서 마무리가 흐려집니다.'],
+    ['사신파(巳申)', '巳申', '합·형·파가 겹친 자리 — 꼬이고 얽혀 쉽게 풀리지 않습니다.'],
+    ['술미파(戌未)', '戌未', '두 흙의 파 — 자리 다툼이 뒤에 남습니다.']
+  ];
+
+  var HC_HAE = [
+    ['자미해(子未)', '子未', '물과 마른 흙 — 말이 잘못 전해지거나 오해가 뒤에 생깁니다.'],
+    ['축오해(丑午)', '丑午', '축축한 흙과 뜨거운 불 — 속으로 앓는 잔병·소화기 쪽.'],
+    ['인사해(寅巳)', '寅巳', '목생화인데 해 — 도우려던 일이 방해로 돌아옵니다.'],
+    ['묘진해(卯辰)', '卯辰', '봄의 나무와 흙 — 가까운 사이의 서운함이 쌓입니다.'],
+    ['신해해(申亥)', '申亥', '금생수인데 해 — 뒤에서 발을 걸리는 자리입니다.'],
+    ['유술해(酉戌)', '酉戌', '가을의 금과 흙 — 전달 과정에서 생기는 오해를 조심합니다.']
+  ];
+
+  var HC_HYEONG = [
+    ['무은지형(無恩之刑)', '寅巳申', '은혜를 모르는 형 — 애정과 원망이 뒤섞여 수술·사고로 나타나기도 합니다.'],
+    ['지세지형(持勢之刑)', '丑戌未', '세력을 믿고 다투는 형 — 이권 다툼·소송·자리 싸움.'],
+    ['무례지형(無禮之刑)', '子卯', '예의를 잃는 형 — 부부·모자처럼 가장 가까운 사이의 상처.'],
+    ['자형(自刑)', '辰午酉亥', '스스로를 괴롭히는 형 — 진진·오오·유유·해해. 걱정·집착·자책이 반복됩니다.']
+  ];
+
+  var HC_WONJIN = ['子未', '丑午', '寅酉', '卯申', '辰亥', '巳戌'];
+  var HC_GWIMUN = ['子酉', '丑午', '寅未', '卯申', '辰亥', '巳戌'];
+
+  /* '자유파(子酉)' → 괄호 안 한자를 떼어 따로 감싼다(줄바꿈이 괄호 한가운데서 끊기지 않게) */
+  function hcName(label) {
+    var m = /^([^(]+)(\(.*\))$/.exec(String(label));
+    if (!m) return label;
+    return m[1] + '<span class="hc-hz">' + m[2] + '</span>';
+  }
+
+  /* 헤더 3칸짜리 조견표 — [이름] [글자] [읽는 법] */
+  function hcTable(rows, head) {
+    var h = '<table class="tbl hc-tbl"><thead><tr>';
+    (head || ['관계', '글자', '읽는 법']).forEach(function (t) { h += '<th>' + t + '</th>'; });
+    h += '</tr></thead><tbody>';
+    rows.forEach(function (row) {
+      h += '<tr><td class="hc-name">' + hcName(row[0]) + '</td><td class="hc-chars">' + hcChars(row[1]) +
+        '</td><td class="hc-mean">' + row[2] + '</td></tr>';
+    });
+    h += '</tbody></table>';
+    return h;
+  }
+
+  function hcPairChips(list) {
+    return '<div class="hc-chips">' + list.map(function (p) {
+      return '<span class="hc-chip">' + hcChars(p) + '</span>';
+    }).join('') + '</div>';
+  }
+
+  function renderHapchung() {
+    var r = S.result;
+    var h = '';
+    h += '<p class="mini-note hc-lead">천간은 합 5쌍 · 충 4쌍, 지지는 합(삼합·방합·육합) · 충 · 파 · 해에 형 · 원진 · 귀문까지 살핍니다. ' +
+      '<b>합은 묶임, 충은 흔들림, 형은 벌함, 파는 어긋남, 해는 방해</b> — 이 다섯 갈래만 잡으면 어떤 사주든 무엇부터 볼지 정해집니다.</p>';
+
+    /* 1 — 지금 조회한 원국에 실제로 걸린 관계 */
+    if (r) {
+      var ix = A.analyzeNatalInteractions(r);
+      var natal = [r.yearPillar.ganjiHanja, r.monthPillar.ganjiHanja, r.dayPillar.ganjiHanja];
+      if (r.hourPillar) natal.push(r.hourPillar.ganjiHanja);
+      h += '<h2 class="sec-title"><span class="num">1</span>이 원국에 걸린 관계</h2>';
+      h += '<p class="mini-note" style="margin:-2px 0 8px">' + esc(natal.join(' ')) +
+        ' — 네 기둥 사이에서 실제로 걸린 것만 골랐습니다. 항목을 누르면 그 관계의 해석이 열립니다.</p>';
+      h += '<div class="grid c2" style="align-items:start">';
+      h += '<div class="card"><h3>천간 합 · 충</h3>' +
+        ((ix.stemHaps.length || ix.stemChungs.length)
+          ? interactionGroupsHtml({ stemHaps: ix.stemHaps, stemChungs: ix.stemChungs }, '원국')
+          : '<div class="empty-ix">네 천간 사이에 걸린 합·충은 없습니다.</div>') + '</div>';
+      h += '<div class="card"><h3>지지 합 · 충 · 형 · 파 · 해 · 원진 · 귀문</h3>' +
+        ((ix.branchHaps.length || ix.branchAmhaps.length || ix.branchChungs.length || ix.branchHyeongs.length ||
+          ix.branchPas.length || ix.branchHaes.length || ix.branchWonjins.length || ix.branchGwimuns.length)
+          ? interactionGroupsHtml({
+            branchHaps: ix.branchHaps, branchAmhaps: ix.branchAmhaps, branchChungs: ix.branchChungs,
+            branchHyeongs: ix.branchHyeongs, branchPas: ix.branchPas, branchHaes: ix.branchHaes,
+            branchWonjins: ix.branchWonjins, branchGwimuns: ix.branchGwimuns
+          }, '원국')
+          : '<div class="empty-ix">네 지지 사이에 걸린 합·충·형·파·해·원진·귀문은 없습니다.</div>') + '</div>';
+      h += '</div>';
+    } else {
+      h += '<div class="notice">아직 조회한 명식이 없습니다. 왼쪽 입력란에서 생년월일시를 넣고 <b>만세력 조회하기</b>를 누르면, 이 자리에 그 원국에 걸린 관계가 먼저 나옵니다.</div>';
+    }
+
+    /* 2 — 천간 합 */
+    h += '<h2 class="sec-title"><span class="num">2</span>천간 합(合) — 다섯 쌍</h2>';
+    h += '<div class="card">';
+    h += '<p class="mini-note" style="margin:0 0 9px">열 글자를 둥글게 늘어놓으면 <b>여섯 칸 떨어진 짝</b>끼리 끌립니다(갑–기, 을–경 …). 합은 인연·계약·집착으로 나타나고, ' +
+      '합했다고 곧바로 다른 오행으로 변하는 것은 아닙니다 — 월지의 계절이 그 오행을 도와줄 때 <b>화(化)</b>하고, 조건이 없으면 서로 붙잡혀 있을 뿐(<b>합반</b>)입니다.</p>';
+    h += '<div class="hc-list">';
+    HC_STEM_HAP.forEach(function (it) {
+      h += '<div class="hc-row"><div class="hc-key">' + hcChars(it.pair) +
+        '<span class="hc-arw">合</span><span class="hc-el">' + it.el + '</span></div>' +
+        '<div class="hc-body"><div class="hc-nm">' + it.name + '</div>' +
+        '<div class="hc-desc">' + it.desc + '</div>' +
+        '<div class="hc-cond"><b>합화 조건</b> — ' + it.cond + '</div></div></div>';
+    });
+    h += '</div></div>';
+
+    /* 3 — 천간 충 */
+    h += '<h2 class="sec-title"><span class="num">3</span>천간 충(沖) — 네 쌍</h2>';
+    h += '<div class="card">';
+    h += '<p class="mini-note" style="margin:0 0 9px">충은 같은 음양끼리, 서로 극하는 글자 사이에 생깁니다. 무(戊)와 기(己)는 같은 토라 충이 없습니다.</p>';
+    h += hcTable(HC_STEM_CHUNG, ['충', '글자', '읽는 법']);
+    h += '<p class="mini-note" style="margin:9px 0 0">충은 흔들림입니다 — 이사·이직·이동·사고·건강의 변화로 나타나지만, 오래 머물던 자리를 떠나 새로 움직이게 하는 힘이기도 합니다.</p>';
+    h += '</div>';
+
+    /* 4 — 지지 육합 */
+    h += '<h2 class="sec-title"><span class="num">4</span>지지 육합(六合) — 여섯 쌍</h2>';
+    h += '<div class="card">';
+    h += '<p class="mini-note" style="margin:0 0 9px">두 글자가 1:1로 끌려 짝을 이루는 합입니다. 가까운 사이·계약·결혼처럼 일대일로 얽히는 관계로 나타납니다.</p>';
+    h += hcTable(HC_YUKHAP, ['육합', '글자', '합화·읽는 법']);
+    h += '</div>';
+
+    /* 5 — 삼합 · 방합 */
+    h += '<h2 class="sec-title"><span class="num">5</span>지지 삼합(三合) · 방합(方合)</h2>';
+    h += '<div class="grid c2">';
+    h += '<div class="card"><h3>삼합 — 먼 곳에서 만난 셋</h3>' +
+      '<p class="mini-note" style="margin:0 0 9px">네 칸씩 떨어진 셋이 하나의 계절을 압축합니다. 목적을 위해 모인 연합(동업·팀)에 가깝고, 셋이 다 있어야 완성되며 둘만 남으면 <b>반합</b>이라 절반의 힘밖에 내지 못합니다(특히 왕지가 빠지면 힘이 확 떨어집니다). 월지의 계절이 도와야 화(化)합니다.</p>' +
+      hcTable(HC_SAMHAP, ['국', '세 글자', '생 · 왕 · 고']) + '</div>';
+    h += '<div class="card"><h3>방합 — 이웃한 셋</h3>' +
+      '<p class="mini-note" style="margin:0 0 9px">같은 계절 세 달이 나란히 붙은 합으로, 태생적인 결속(가족·형제·고향)입니다. 계절 전체를 통째로 품은 넓고 두터운 힘이라, 하나가 충을 맞아도 나머지 둘이 버팁니다.</p>' +
+      hcTable(HC_BANGHAP, ['방', '세 글자', '자리']) + '</div>';
+    h += '</div>';
+
+    /* 6 — 지지 육충 */
+    h += '<h2 class="sec-title"><span class="num">6</span>지지 육충(六沖) — 여섯 쌍</h2>';
+    h += '<div class="card">';
+    h += '<p class="mini-note" style="margin:0 0 9px">여섯 칸 떨어진 짝이 정면으로 부딪칩니다. 충은 곧 이별이나 사고가 아니라 대개 <b>움직임</b>으로 읽습니다.</p>';
+    h += hcTable(HC_CHUNG, ['육충', '글자', '읽는 법']);
+    h += '</div>';
+
+    /* 7 — 육파 · 육해 */
+    h += '<h2 class="sec-title"><span class="num">7</span>지지 육파(六破) · 육해(六害)</h2>';
+    h += '<div class="grid c2">';
+    h += '<div class="card"><h3>육파 — 짝이 어긋나 깨짐</h3>' +
+      '<p class="mini-note" style="margin:0 0 9px">파는 짝을 이루려다 중간에 어긋나는 관계입니다. 되려던 일이 살짝 비틀리고 마무리가 흐려집니다.</p>' +
+      hcTable(HC_PA, ['육파', '글자', '읽는 법']) + '</div>';
+    h += '<div class="card"><h3>육해 — 뒤에서 걸리는 방해</h3>' +
+      '<p class="mini-note" style="margin:0 0 9px">해는 겉으로 드러나지 않는 방해입니다. 말이 잘못 전해지거나, 잔병으로 속을 앓는 일로 나타납니다.</p>' +
+      hcTable(HC_HAE, ['육해', '글자', '읽는 법']) + '</div>';
+    h += '</div>';
+
+    /* 8 — 형 · 원진 · 귀문 */
+    h += '<h2 class="sec-title"><span class="num">8</span>지지 형(刑) · 원진(怨嗔) · 귀문(鬼門)</h2>';
+    h += '<div class="card"><h3>형(刑) — 서로를 벌하는 관계</h3>' +
+      '<p class="mini-note" style="margin:0 0 9px">같은 편인데도 서로를 괴롭히는 관계입니다. 네 갈래(삼형 둘 · 자묘 · 자형)입니다. ' +
+      '인사신은 충·형·해·합·파가 모두 겹치는, 가장 읽기 어려운 자리로 꼽힙니다.</p>' +
+      hcTable(HC_HYEONG, ['형', '글자', '읽는 법']) + '</div>';
+    h += '<div class="grid c2" style="align-items:start;margin-top:14px">';
+    h += '<div class="card"><h3>원진(怨嗔) — 애증의 짝</h3>' +
+      '<p class="mini-note" style="margin:0 0 8px">미워하면서도 끊기 어려운 애증의 관계입니다. 부부·가족 사이의 서운함과 원망으로 읽습니다. ' +
+      '육해와 짝이 겹치는 자리(자미·축오)가 있습니다.</p>' + hcPairChips(HC_WONJIN) + '</div>';
+    h += '<div class="card"><h3>귀문관살(鬼門關煞) — 예리한 직관</h3>' +
+      '<p class="mini-note" style="margin:0 0 8px">직관이 예리하고 한곳에 깊이 몰입하는 자리입니다. 영적 감각·집중력과 함께 내면의 집착·예민함이 나타납니다. ' +
+      '겁낼 살이 아니라 ‘한 번 더 확인하는 신호’로 봅니다.</p>' + hcPairChips(HC_GWIMUN) + '</div>';
+    h += '</div>';
+
+    /* 9 — 다섯 갈래 한눈에 · 읽는 순서 */
+    h += '<h2 class="sec-title"><span class="num">9</span>다섯 갈래 한눈에 — 읽는 순서</h2>';
+    h += '<div class="card">';
+    h += '<div class="hc-kv">' +
+      '<div><b>합(合)</b> 묶임 — 서로 끌려 하나가 되거나 짝을 이룹니다.</div>' +
+      '<div><b>충(沖)</b> 흔들림 — 여섯 칸 떨어진 짝이 정면으로 부딪칩니다.</div>' +
+      '<div><b>형(刑)</b> 벌함 — 같은 편인데 서로를 괴롭힙니다.</div>' +
+      '<div><b>파(破)</b> 어긋남 — 되려던 일이 중간에 비틀립니다.</div>' +
+      '<div><b>해(害)</b> 방해 — 겉으로 드러나지 않게 뒤에서 걸립니다.</div></div>';
+    h += '<h3 style="margin-top:14px">읽는 순서 세 단계</h3>';
+    h += '<ol class="hc-ol"><li><b>합을 찾습니다</b> — 무엇이 묶여 있는가. 인연인가, 계약인가, 발목을 잡는 집착인가.</li>' +
+      '<li><b>충을 찾습니다</b> — 무엇이 흔들리는가. 이동인가, 몸과 마음의 변화인가.</li>' +
+      '<li><b>형·파·해로 마무리를 점검합니다</b> — 계약서, 말, 건강을 한 번 더 확인합니다.</li></ol>';
+    h += '<h3 style="margin-top:14px">초보가 자주 하는 실수 셋</h3>';
+    h += '<ol class="hc-ol"><li>합만 보고 곧바로 화(化)됐다고 단정하는 것 — 월지의 계절이 도와야 비로소 변합니다.</li>' +
+      '<li>충을 곧 이별이나 사고로 단정하는 것 — 충은 대개 ‘움직임’입니다.</li>' +
+      '<li>형·파·해를 보고 겁먹는 것 — 그것은 벌점표가 아니라 체크리스트입니다.</li></ol>';
+    h += '</div>';
+    h += '<p class="mini-note" style="margin:14px 2px 0;line-height:1.65">이 조견표는 사주 공부 노트 01_사주기초 27~30·32편(천간의 합과 충 · 지지의 합과 충 · 형·파·해 · 관계 총정리 · 삼합과 방합)의 내용을 만세력 화면에 맞게 옮긴 것입니다.</p>';
+    return h;
+  }
+
   /* ---------------- 해석 ---------------- */
   function renderInterpArticle() {
     if (!S.interp) {
@@ -10527,6 +10859,7 @@ var DOHWA_SAJU_PULI = {
       case 'jwabeop': body = renderJwabeop(); break;
       case 'ilju60': body = renderIlju60(); break;
       case 'iljin': body = renderIljin(); break;
+      case 'hapchung': body = renderHapchung(); break;
       case 'sajupuli': body = renderSajuPuli(); break;
     }
     ws.innerHTML = body;
