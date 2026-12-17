@@ -1,4 +1,4 @@
-<!-- 도화 만세력 PC · 단일 파일 오프라인 빌드 · 2026-12-17 21:41 · 외부 의존성 없음 -->
+<!-- 도화 만세력 PC · 단일 파일 오프라인 빌드 · 2026-12-18 00:25 · 외부 의존성 없음 -->
 <!DOCTYPE html>
 <html lang="ko" data-theme="light">
 <head>
@@ -1333,6 +1333,24 @@ body.sheet-open { overflow: hidden; }
 .puli-famrow .meter > span { background: var(--brass); }
 .puli-famrow.on { color: var(--ink); font-weight: 700; }
 .puli-famrow.on .meter > span { background: var(--primary); }
+
+/* 2026-12-18 — 사주풀이 ④ 원국 합·충·형·파·해 카드 */
+.puli-rels { display: flex; flex-direction: column; gap: 9px; margin-top: 10px; }
+.puli-rel {
+  border: 1px solid var(--border); border-left: 3px solid var(--brass);
+  border-radius: 10px; padding: 10px 12px; background: var(--bg-2);
+}
+.puli-rel.t-hap { border-left-color: #1a8458; }
+.puli-rel.t-chung { border-left-color: #c46812; }
+.puli-rel.t-hyeong { border-left-color: #7a4bb5; }
+.puli-rel.t-quiet { border-left-color: #8a8577; }
+.puli-rel.t-mystic { border-left-color: #165f82; }
+.puli-rel-h { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.puli-rel-nm { font-family: 'Noto Serif KR', serif; font-size: 14.5px; font-weight: 700; color: var(--ink); }
+.puli-rel-tag { font-size: 11px; font-weight: 700; color: var(--brass); letter-spacing: .02em; }
+.puli-rel-p { margin-top: 4px; font-size: 11.5px; color: var(--faint); }
+.puli-rel-t { margin-top: 6px; font-size: 12.6px; line-height: 1.72; color: var(--muted); }
+.puli-rel-t b { color: var(--ink); }
 
 @media (max-width: 640px) {
   .puli-tit h2 { font-size: 16px; }
@@ -6746,14 +6764,14 @@ var DOHWA_ILJU60 = {
 
 
 /* ---------- puli-data.js ---------- */
-/* 사주풀이 데이터 — 사주 공부 노트(mr2410-kod/myungri-notes)에서 뽑은 일주 60편 · 사주기초 개념
+/* 사주풀이 데이터 — 사주 공부 노트(mr2410-kod/myungri-notes)에서 뽑은 일주 60편 · 사주기초 개념 · 명리용어(음양·오행)
    build/scripts/sync_obsidian_puli.py 가 만든다. 손으로 고치지 말고 노트를 고친 뒤 다시 돌린다.
-   원본 mr2410-kod/myungri-notes · 커밋 95a1d82 · 2026-12-17 20:30 */
+   원본 mr2410-kod/myungri-notes · 커밋 95a1d82 · 2026-12-18 00:19 */
 var DOHWA_SAJU_PULI = {
  "meta": {
   "source": "mr2410-kod/myungri-notes",
   "commit": "95a1d82",
-  "built": "2026-12-17 20:30",
+  "built": "2026-12-18 00:19",
   "iljuCount": 60,
   "warnings": []
  },
@@ -9183,6 +9201,21 @@ var DOHWA_SAJU_PULI = {
    "head": "신약한 사람",
    "text": "유연하고 주변에 잘 맞춥니다. 경청을 잘하고 인덕이 있어서 사람이 모입니다. 대신 결정을 미루고, 기운이 쉽게 빠지며, 혼자 밀고 나가는 일에서 지칩니다. 그래서 신약한 사주에는 인성과 비겁이 필요합니다. 배우고, 자격을 갖추고, 좋은 사람 곁에 있는 것이 곧 힘이 됩니다. 신약한데 인성이 있으면 오히려 귀인이 많고 배움으로 서는 삶이 됩니다."
   }
+ },
+ "terms": {
+  "yinyang": {
+   "title": "세상 모든 짝을 이루는 두 기운",
+   "summary": "음양(陰陽). 陰은 '그늘 음', 陽은 '볕 양'입니다.",
+   "line": "음은 가만히 모으고 살피는 힘, 양은 밖으로 뻗고 움직이는 힘입니다.",
+   "balance": "양 글자만 많은지, 음 글자만 많은지가 아니라, 음과 양이 어떻게 어우러져 있는지를 봅니다."
+  },
+  "ohaeng": {
+   "title": "세상을 돌리는 다섯 가지 기운의 흐름",
+   "summary": "오행(五行)은 다섯 오(五)에 다닐 행(行)을 씁니다. 한자 뜻 그대로 다섯 가지 기운이 한자리에 머물지 않고 서로 밀고 당기며 순환한다는 뜻이에요.",
+   "cycle": "싹이 트는 목, 활짝 피어나는 화, 중심을 잡는 토, 단단히 거두는 금, 고요히 모으는 수가 계절처럼 돌고 돌죠.",
+   "nature": "목(木·나무), 화(火·불), 토(土·흙), 금(金·쇠), 수(水·물) 다섯 기운은 단순한 물질이 아니라 변화하는 성질을 말합니다.",
+   "balance": "다섯 기운 중에 꼭 좋고 나쁜 건 없습니다."
+  }
  }
 };
 
@@ -10238,6 +10271,343 @@ var DOHWA_SAJU_PULI = {
     return { total: total, gods: gods, family: fam, order: order, top: order[0], glyphs: pillars.length * 2 };
   }
 
+  /* ── 원국 관계 읽기 — ④ 합·충·형·파·해·원진·귀문 풀이 ─────────────────
+     2026-12-18 요청: '합,충,파,해' 탭의 조견표를 그대로 나열하는 대신, 지금 조회한 원국에서
+     실제로 걸린 관계만 골라 '이 사주에서 어떤 기운으로 작동하는지'를 한 흐름으로 풀어 준다.
+     글자·오행 표는 analyzers.js 의 analyzeNatalInteractions 결과를 그대로 쓰고,
+     해석의 결은 사주 공부 노트 01_사주기초 27~30·32편과 03_명리용어(음양·오행)를 따른다. */
+  var PULI_ROLE_SEQ = ['년', '월', '일', '시'];
+  var PULI_MONTH_SEASON = { 2: '목', 3: '목', 4: '목', 5: '화', 6: '화', 7: '화', 8: '금', 9: '금', 10: '금', 11: '수', 0: '수', 1: '수' };
+  var PULI_KIND_CLASS = {
+    CHEONGAN_HAP: 't-hap', JIJI_HAP: 't-hap', JIJI_AMHAP: 't-hap',
+    JIJI_CHUNG: 't-chung', CHEONGAN_CHUNG: 't-chung',
+    JIJI_HYEONG: 't-hyeong', JIJI_PA: 't-quiet', JIJI_HAE: 't-quiet',
+    JIJI_WONJIN: 't-mystic', JIJI_GWIMUN: 't-mystic'
+  };
+  var PULI_FIELD = {
+    '년월': '초년과 가족 배경 사이',
+    '월일': '청년에서 중년으로 넘어가는 부모·직장과 내 자리 사이',
+    '일시': '중년 이후 배우자와 자녀 사이',
+    '년일': '환경과 나, 멀리 떨어진 두 자리 사이',
+    '년시': '초년과 말년 사이',
+    '월시': '사회와 자녀·말년 사이'
+  };
+
+  function puliElFromName(n) {
+    var m = /\(([목화토금수])/.exec(String(n || ''));
+    return m ? PULI_EL_HANGUL.indexOf(m[1]) : -1;
+  }
+  function puliFamilyOfElement(el) {
+    var dm = S.result.dayPillar.stem.el;
+    if (el === dm) return '비겁';
+    if (D.generates(dm, el)) return '식상';
+    if (D.generates(el, dm)) return '인성';
+    if (D.controls(dm, el)) return '재성';
+    return '관성';
+  }
+  function puliElLabel(el) { return D.ELEMENTS[el].hangul + '(' + D.ELEMENTS[el].hanja + ')'; }
+  /* 오행 이름 뒤 로/으로 — 목·금은 받침이 있어 '으로' */
+  function puliElJosa(el) { return (el === 0 || el === 3) ? '으로' : '로'; }
+  /* 십성 이름(비겁·식상·재성·관성·인성)은 모두 받침이 있어 '으로' */
+  function puliFamJosa() { return '으로'; }
+  /* '한 가지' / '두 가지' */
+  var PULI_NUM_KO = ['', '한', '두', '세', '네', '다섯', '여섯', '일곱', '여덟', '아홉', '열'];
+  function puliCount(n) { return PULI_NUM_KO[n] || String(n); }
+  function puliFamilyLabel(fam) {
+    var t = PULI.tenGods[fam] || {};
+    return fam + (t.hanja ? '(' + t.hanja + ')' : '');
+  }
+  function puliPillarOf(role) {
+    var r = S.result;
+    if (role === '년') return r.yearPillar;
+    if (role === '월') return r.monthPillar;
+    if (role === '일') return r.dayPillar;
+    if (role === '시') return r.hourPillar;
+    return null;
+  }
+
+  /* '년지 戌 · 월지 寅' → [{role:'년', kind:'branch', ch:'戌'}, ...] */
+  function puliRelPositions(desc) {
+    var out = [];
+    String(desc || '').split('·').forEach(function (tok) {
+      var m = /^\s*(년|월|일|시)(간|지)\s+([甲乙丙丁戊己庚辛壬癸子丑寅卯辰巳午未申酉戌亥])/.exec(tok);
+      if (m) out.push({ role: m[1], kind: m[2] === '지' ? 'branch' : 'stem', ch: m[3] });
+    });
+    return out;
+  }
+  function puliPosGod(p) {
+    var pil = puliPillarOf(p.role);
+    if (!pil) return '';
+    var tg = p.kind === 'branch' ? pil.branchTenGod : pil.stemTenGod;
+    if (tg === D.TG.DAY_MASTER) return '';   /* 일간 자신은 십성 이름을 붙이지 않는다 */
+    return (D.TENGODS[tg] && D.TENGODS[tg].hangul) || '';
+  }
+  /* 두 자리(기둥)가 삶의 어느 구간에서 만나는지 */
+  function puliFieldPhrase(pos) {
+    var roles = [];
+    pos.forEach(function (p) { if (roles.indexOf(p.role) < 0) roles.push(p.role); });
+    if (roles.length < 2) return '';
+    roles.sort(function (a, b) { return PULI_ROLE_SEQ.indexOf(a) - PULI_ROLE_SEQ.indexOf(b); });
+    if (roles.length >= 3) return roles.join('·') + ' ' + puliCount(roles.length) + ' 자리';
+    var key = roles[0] + roles[roles.length - 1];
+    return PULI_FIELD[key] || '';
+  }
+
+  /* 조견표(HC_*)에서 같은 관계의 해설 한 줄을 찾는다 — 두 글자 짜리 이름으로 맞춘다 */
+  function hcFind(list, relName) {
+    var base = String(relName || '').replace(/\(.*$/, '').replace(/\s+/g, '');
+    if (!base) return null;
+    for (var i = 0; i < list.length; i++) {
+      var k = String(list[i][0]).replace(/\(.*$/, '');
+      if (k.slice(0, 2) === base.slice(0, 2)) return list[i];
+      if (k.indexOf(base.slice(0, 2)) === 0) return list[i];
+    }
+    return null;
+  }
+  function puliHyeongEntry(n) {
+    if (n.indexOf('인사신') >= 0) return HC_HYEONG[0];
+    if (n.indexOf('축술미') >= 0) return HC_HYEONG[1];
+    if (n.indexOf('자묘') >= 0) return HC_HYEONG[2];
+    if (n.indexOf('자형') >= 0) return HC_HYEONG[3];
+    return null;
+  }
+  function puliStemHapEntry(n) {
+    var hangul = String(n || '').slice(0, 2), hanja = '';
+    for (var i = 0; i < hangul.length; i++) {
+      D.STEMS.forEach(function (s) { if (s.hangul === hangul.charAt(i)) hanja += s.hanja; });
+    }
+    var out = null;
+    HC_STEM_HAP.forEach(function (x) {
+      if (x.pair === hanja || x.pair.split('').reverse().join('') === hanja) out = x;
+    });
+    return out;
+  }
+
+  /* 원국에 걸린 관계 → 무게 순서로 정렬한 목록 */
+  function puliNatalRelations(r) {
+    var ix = A.analyzeNatalInteractions(r);
+    var items = [];
+    [ix.stemHaps, ix.stemChungs, ix.branchHaps, ix.branchAmhaps, ix.branchChungs,
+      ix.branchHyeongs, ix.branchPas, ix.branchHaes, ix.branchWonjins, ix.branchGwimuns]
+      .forEach(function (list) { (list || []).forEach(function (it) { items.push(it); }); });
+
+    function weight(it) {
+      var n = it.relationName || '';
+      if (it.category === 'JIJI_HAP') {
+        if (n.indexOf('삼합') >= 0) return 90;
+        if (n.indexOf('방합') >= 0) return 84;
+        if (n.indexOf('육합') >= 0) return 72;
+        if (n.indexOf('반합') >= 0) return 46;
+        return 60;
+      }
+      if (it.category === 'CHEONGAN_HAP') return 68;
+      if (it.category === 'JIJI_CHUNG') return 80;
+      if (it.category === 'CHEONGAN_CHUNG') return 66;
+      if (it.category === 'JIJI_HYEONG') return n.indexOf('삼형') >= 0 ? 74 : 40;
+      if (it.category === 'JIJI_PA') return 34;
+      if (it.category === 'JIJI_HAE') return 30;
+      if (it.category === 'JIJI_WONJIN') return 24;
+      if (it.category === 'JIJI_GWIMUN') return 22;
+      if (it.category === 'JIJI_AMHAP') return 18;
+      return 10;
+    }
+    items.forEach(function (it, i) { it._w = weight(it); it._i = i; });
+    items.sort(function (a, b) { return (b._w - a._w) || (a._i - b._i); });
+    /* 같은 관계가 여러 자리에서 겹치면(예: 자묘형 년-월·년-시) 한 줄로 묶는다 */
+    var merged = [], seen = {};
+    items.forEach(function (it) {
+      var key = it.category + '|' + it.relationName;
+      if (seen[key]) {
+        seen[key].pillarsDescription += ' / ' + it.pillarsDescription;
+        seen[key]._n += 1;
+        return;
+      }
+      var copy = {
+        category: it.category, relationName: it.relationName,
+        pillarsDescription: it.pillarsDescription, _w: it._w, _i: it._i, _n: 1
+      };
+      seen[key] = copy;
+      merged.push(copy);
+    });
+    return merged;
+  }
+
+  /* 관계 하나 → 이 사주에서 어떻게 작동하는지 한 문단 */
+  function puliRelationText(it) {
+    var n = String(it.relationName || '');
+    var cat = it.category;
+    var pos = puliRelPositions(it.pillarsDescription);
+    var field = puliFieldPhrase(pos);
+    var el = puliElFromName(n);
+    var fam = el >= 0 ? puliFamilyOfElement(el) : '';
+    var famLine = (fam && PULI.tenGods[fam]) ? PULI.tenGods[fam].line : '';
+    var place = field ? ' — ' + field : '';
+    var roles = [];
+    pos.forEach(function (p) { if (roles.indexOf(p.role) < 0) roles.push(p.role); });
+    roles.sort(function (a, b) { return PULI_ROLE_SEQ.indexOf(a) - PULI_ROLE_SEQ.indexOf(b); });
+    var trio = roles.length >= 3 ? roles.join('·') + ' 세 자리가 함께 모여' : '';
+    var gods = pos.map(function (p) {
+      var g = puliPosGod(p);
+      return p.role + (p.kind === 'branch' ? '지' : '간') + ' ' + p.ch + (g ? '(' + g + ')' : '');
+    }).join(' · ');
+
+    if (cat === 'JIJI_HAP') {
+      if (n.indexOf('삼합') >= 0) {
+        return (trio || '세 글자가 다 모여') + ' ' + puliElLabel(el) + ' 한 덩어리를 이뤘습니다' + (trio ? '. ' : place + '. ') +
+          (fam ? '일간에게 이 오행은 ' + puliFamilyLabel(fam) + '이라, ' + famLine + ' ' : '') +
+          '삼합은 목적을 위해 먼 곳에서 모인 연합(동업·팀)에 가깝습니다 — 셋이 다 있을 때 힘이 온전하고, 하나가 비면 절반(반합)으로 떨어집니다.';
+      }
+      if (n.indexOf('방합') >= 0) {
+        return '같은 계절 세 달이 나란히 붙어 ' + puliElLabel(el) + '의 계절을 통째로 품었습니다' + place + '. ' +
+          (fam ? '일간에게는 ' + puliFamilyLabel(fam) + ' 기운으로 들어옵니다. ' : '') +
+          '방합은 태생적인 결속(가족·형제·고향)이라, 하나가 충을 맞아도 나머지 둘이 버팁니다.';
+      }
+      if (n.indexOf('육합') >= 0) {
+        var yuk = hcFind(HC_YUKHAP, n);
+        return '두 글자가 1:1로 끌려 짝을 이뤘습니다' + place + '. ' + (yuk ? yuk[2] + ' ' : '') +
+          (fam ? '묶인 결과가 ' + puliElLabel(el) + '라서 ' + puliFamilyLabel(fam) + ' 자리에 힘이 실립니다. ' : '') +
+          '배우자·동업처럼 한 사람과 깊게 얽히는 인연으로 읽습니다.';
+      }
+      if (n.indexOf('반합') >= 0) {
+        return '삼합의 셋 중 둘만 남은 절반의 합입니다' + place + '. ' +
+          (fam ? puliElLabel(el) + ' 기운이 ' + puliFamilyLabel(fam) + ' 쪽으로 모이려 하지만 ' : '') +
+          '왕지(묘·오·유·자)가 빠지면 의지는 있는데 실속이 덜합니다.';
+      }
+    }
+
+    if (cat === 'CHEONGAN_HAP') {
+      var st = puliStemHapEntry(n);
+      var mEl = PULI_EL_HANGUL[el];
+      var season = PULI_MONTH_SEASON[S.result.monthPillar.branch.i];
+      var monthHangul = S.result.monthPillar.branch.hangul;
+      var hwaOk = (season === mEl) || (mEl === '토' && '진술축미'.indexOf(monthHangul) >= 0);
+      return '두 천간이 끌려 ' + puliElLabel(el) + puliElJosa(el) + ' 합합니다' + (st ? ' — ' + st.name + '. ' + st.desc : '.') + ' ' +
+        (hwaOk
+          ? '월지가 ' + monthHangul + '월로 그 오행의 계절을 받쳐 주니 화(化)에 힘이 실깁니다 — 묶인 기운이 ' + puliFamilyLabel(fam) + '으로 자리를 잡습니다.'
+          : '다만 월지가 ' + monthHangul + '월이라 그 오행의 계절이 아니어서, 두 글자가 서로 붙잡혀만 있는 합반(合半)으로 보는 편이 맞습니다 — 인연은 있으나 각자 제 일을 하기 어렵습니다.');
+    }
+
+    if (cat === 'JIJI_CHUNG' || cat === 'CHEONGAN_CHUNG') {
+      var ce = cat === 'JIJI_CHUNG' ? hcFind(HC_CHUNG, n) : hcFind(HC_STEM_CHUNG, n);
+      return (ce ? ce[2] + ' ' : '') + (gods ? gods + ' — ' : '') + (field || '두 자리') + '에서 정면으로 부딪칩니다. ' +
+        '충은 곧 이별이나 사고가 아니라 대개 <b>움직임</b>으로 읽습니다 — 자리를 옮기고, 하던 일을 바꾸고, 몸을 쓰는 일이 늘어나는 쪽입니다.';
+    }
+
+    if (cat === 'JIJI_HYEONG') {
+      var hy = puliHyeongEntry(n);
+      return (hy ? hy[2] + ' ' : '') + (gods ? gods + ' — ' : '') + (field || '원국 안') + '에서 조용히 어긋나는 자리입니다. ' +
+        '겁낼 관계가 아니라 ‘여기는 한 번 더 확인하라’는 신호로 봅니다.';
+    }
+    if (cat === 'JIJI_PA') {
+      var pa = hcFind(HC_PA, n);
+      return (pa ? pa[2] + ' ' : '') + (field || '원국 안') + '에서 되려던 일이 중간에 살짝 비틀리는 자리입니다 — 마무리에서 한 번 더 손이 갑니다.';
+    }
+    if (cat === 'JIJI_HAE') {
+      var hae = hcFind(HC_HAE, n);
+      return (hae ? hae[2] + ' ' : '') + (field || '원국 안') + '에서 겉으로 드러나지 않게 뒤에서 걸리는 방해입니다.';
+    }
+    if (cat === 'JIJI_WONJIN') {
+      return '미워하면서도 끊기 어려운 애증의 짝입니다' + place + '. 부부·가족처럼 가까운 사이의 서운함과 원망으로 읽습니다.';
+    }
+    if (cat === 'JIJI_GWIMUN') {
+      return '직관이 예리하고 한곳에 깊이 몰두하는 자리입니다' + place + '. 영적 감각과 함께 집념·예민함이 따라붙습니다 — 겁낼 살이 아니라 한 번 더 확인하는 신호입니다.';
+    }
+    if (cat === 'JIJI_AMHAP') {
+      return '지장간 속에서 조용히 맺어진 합입니다' + place + '. 겉으로 드러나지 않는 인연·끌림으로 봅니다.';
+    }
+    return '';
+  }
+
+  /* ④ 카드 전체 */
+  function puliNatalRelationsHtml(r) {
+    var items = puliNatalRelations(r);
+    var natal = [r.yearPillar.ganjiHanja, r.monthPillar.ganjiHanja, r.dayPillar.ganjiHanja];
+    if (r.hourPillar) natal.push(r.hourPillar.ganjiHanja);
+    var scope = r.hourPillar ? '네 기둥' : '세 기둥(시주 미상)';
+
+    function count(cats) {
+      return items.filter(function (it) { return cats.indexOf(it.category) >= 0; }).length;
+    }
+    var nHap = count(['JIJI_HAP', 'CHEONGAN_HAP', 'JIJI_AMHAP']);
+    var nChung = count(['JIJI_CHUNG', 'CHEONGAN_CHUNG']);
+    var nHyeong = count(['JIJI_HYEONG']);
+    var nQuiet = count(['JIJI_PA', 'JIJI_HAE']);
+    var nMystic = count(['JIJI_WONJIN', 'JIJI_GWIMUN']);
+
+    var h = '<div class="card">';
+    if (!items.length) {
+      h += '<p class="puli-p">' + esc(natal.join(' ')) + ' — ' + scope + ' 사이에 걸린 합·충·형·파·해가 없습니다. ' +
+        '원국 네 기둥 사이에 큰 합·충·형이 없어 기운이 비교적 차분히 흐릅니다 — 글자들이 서로 붙잡히거나 부딪히지 않고 제자리에서 제 몫을 하는 구조라, ' +
+        '관계의 요동보다 한 가지씩 쌓아 올리는 방식이 잘 맞습니다.</p>';
+      h += '<p class="puli-note"><b>그래도 볼 것은 있습니다</b> — 차분한 원국은 대운·세운에서 들어오는 합·충에 민감하게 반응합니다. ' +
+        '운에서 어떤 글자가 들어와 관계를 만드는지는 <b>합,충,파,해</b> 탭의 조견표로 함께 볼 수 있습니다.</p>';
+      h += '</div>';
+      return h;
+    }
+
+    h += '<p class="puli-p">' + esc(natal.join(' ')) + ' — ' + scope + ' 사이에서 실제로 걸린 관계는 <b>' + items.length + '가지</b>입니다. ' +
+      '이름만 세는 대신, 이 사주에서 어떤 기운으로 작동하는지 차례로 풀어 봅니다.</p>';
+    h += '<div class="pill-row" style="margin:2px 0 4px">';
+    if (nHap) h += '<span class="chip solid">합 ' + nHap + '</span>';
+    if (nChung) h += '<span class="chip">충 ' + nChung + '</span>';
+    if (nHyeong) h += '<span class="chip">형 ' + nHyeong + '</span>';
+    if (nQuiet) h += '<span class="chip">파·해 ' + nQuiet + '</span>';
+    if (nMystic) h += '<span class="chip">원진·귀문 ' + nMystic + '</span>';
+    h += '</div>';
+
+    /* 한 줄 요약 — 가장 큰 결속 · 흔들림 · 조용한 마찰을 각각 한 문장으로 */
+    var bigHap = items.filter(function (it) { return ['JIJI_HAP', 'CHEONGAN_HAP'].indexOf(it.category) >= 0; })[0] || null;
+    var bigChung = items.filter(function (it) { return ['JIJI_CHUNG', 'CHEONGAN_CHUNG'].indexOf(it.category) >= 0; })[0] || null;
+    var mystic = items.filter(function (it) { return ['JIJI_GWIMUN', 'JIJI_WONJIN'].indexOf(it.category) >= 0; })[0] || null;
+    var amhaps = items.filter(function (it) { return it.category === 'JIJI_AMHAP'; });
+    var hEl = bigHap ? puliElFromName(bigHap.relationName) : -1;
+    var hFam = hEl >= 0 ? puliFamilyOfElement(hEl) : '';
+    var cField = bigChung ? (puliFieldPhrase(puliRelPositions(bigChung.pillarsDescription)) || '원국') : '';
+    var lines = [];
+    if (bigHap) {
+      lines.push(esc(bigHap.relationName) + ' — ' + (hEl >= 0
+        ? puliElLabel(hEl) + (hFam ? ' ' + puliFamilyLabel(hFam) + puliFamJosa() : puliElJosa(hEl)) + ' 뭉쳐 있습니다.'
+        : '한 덩어리로 뭉쳐 있습니다.'));
+    }
+    if (bigChung) lines.push(esc(bigChung.relationName) + ' — ' + cField + ' 흔들림이 있는 자리입니다.');
+    if (nHyeong || nQuiet) lines.push('형·파·해 ' + puliCount(nHyeong + nQuiet) + ' 가지가 겉으로 드러나지 않는 마찰로 남습니다.');
+    if (mystic) lines.push(esc(mystic.relationName) + ' — 애정과 예민함이 겹치는 자리입니다.');
+    if (amhaps.length) {
+      lines.push('지장간 암합 ' + puliCount(amhaps.length) + ' 가지 — 겉으로 드러나지 않는 인연이 조용히 맺혀 있습니다.');
+    }
+    if (!lines.length) lines.push('큰 합·충 없이 각 글자가 제 몫을 하는 원국입니다.');
+    h += '<p class="puli-note"><b>한 줄로</b> — ' + lines.join(' ') + '</p>';
+
+    /* 걸린 관계 하나씩 */
+    h += '<div class="puli-sub">걸린 관계 하나씩</div>';
+    h += '<div class="puli-rels">';
+    items.forEach(function (it) {
+      var el = puliElFromName(it.relationName);
+      var fam = el >= 0 ? puliFamilyOfElement(el) : '';
+      var kindLabel = A.categoryLabel(it.category);
+      h += '<div class="puli-rel ' + (PULI_KIND_CLASS[it.category] || '') + '">';
+      h += '<div class="puli-rel-h"><span class="puli-rel-nm">' + esc(it.relationName) + '</span>' +
+        '<span class="puli-rel-tag">' + esc(kindLabel) + (el >= 0 ? ' · ' + puliElLabel(el) + (fam ? ' → ' + fam : '') : '') + '</span></div>';
+      h += '<div class="puli-rel-p">' + esc(it.pillarsDescription) + '</div>';
+      h += '<div class="puli-rel-t">' + puliRelationText(it) + '</div>';
+      h += '</div>';
+    });
+    h += '</div>';
+
+    /* 읽는 순서와 쓰는 법 */
+    h += '<div class="puli-sub">이 사주에서 이렇게 읽습니다</div>';
+    var read = [];
+    if (bigHap) read.push('먼저 <b>합</b>을 봅니다 — ' + esc(bigHap.relationName) + '으로 무엇이 묶였는지가 이 사주의 중심입니다.');
+    if (bigChung) read.push('다음은 <b>충</b>입니다 — ' + esc(bigChung.relationName) + '이 흔드는 자리는 대개 옮기고 바꾸는 일로 나타납니다.');
+    if (nHyeong || nQuiet) read.push('<b>형·파·해</b>는 마무리 점검입니다 — 계약서를 두 번 읽고, 화가 날 때 하루 묵히고, 말이 전해지는 경로를 확인하는 습관으로 지나갑니다.');
+    if (mystic) read.push('<b>원진·귀문</b>은 애정과 예민함이 겹치는 자리라, 가까운 사이일수록 거리를 한 번 정해 두는 편이 좋습니다.');
+    if (!read.length) read.push('뚜렷한 합·충은 없고 지장간에서만 조용히 얽혀 있습니다 — 겉으로 드러나는 사건보다 속으로 쌓이는 인연·끌림으로 읽습니다.');
+    h += '<ul class="puli-list">' + read.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>';
+    h += '<p class="mini-note" style="margin:12px 0 0;line-height:1.65">합은 묶임, 충은 흔들림, 형은 벌함, 파는 어긋남, 해는 방해 — 다섯 갈래의 조견표와 천간·지지 전체 표는 <b>합,충,파,해</b> 탭에 있습니다.</p>';
+    h += '</div>';
+    return h;
+  }
+
   function renderSajuPuli() {
     var r = S.result;
     if (!r) return '';
@@ -10345,6 +10715,12 @@ var DOHWA_SAJU_PULI = {
       var st = PULI.strength[stKey];
       if (st && st.text) h += '<p class="puli-note">' + puliText(st.text.split('. ').slice(0, 2).join('. ') + '.') + '</p>';
     }
+    /* 03_명리용어 음양 — 핵심 한 줄 + 이 사주의 조화 포인트 */
+    if (PULI.terms && PULI.terms.yinyang && PULI.terms.yinyang.line) {
+      h += '<p class="puli-note"><b>음양이란</b> — ' + puliText(PULI.terms.yinyang.line) + ' ' +
+        '이 사주는 양 ' + rep.yinYang.yangCount + '자 · 음 ' + rep.yinYang.yinCount + '자로 ' + esc(rep.yinYang.balanceLabel) + '입니다.' +
+        (PULI.terms.yinyang.balance ? ' ' + puliText(PULI.terms.yinyang.balance) : '') + '</p>';
+    }
     h += '</div>';
 
     /* 오행 개수 */
@@ -10364,6 +10740,11 @@ var DOHWA_SAJU_PULI = {
     h += '</div>';
     h += '<p class="mini-note" style="margin:8px 0 0">' +
       [0, 1, 2, 3, 4].map(function (el) { return D.ELEMENTS[el].hangul + ' ' + (r.elementCounts[el] || 0); }).join(' · ') + '</p>';
+    /* 03_명리용어 오행 — 핵심 한 줄(다섯 기운의 성질) + 조화 포인트 */
+    if (PULI.terms && PULI.terms.ohaeng && PULI.terms.ohaeng.cycle) {
+      h += '<p class="puli-note"><b>오행이란</b> — ' + puliText(PULI.terms.ohaeng.cycle) + ' ' +
+        (PULI.terms.ohaeng.balance ? puliText(PULI.terms.ohaeng.balance) : '') + '</p>';
+    }
     h += '</div>';
     h += '</div>';
 
@@ -10416,8 +10797,8 @@ var DOHWA_SAJU_PULI = {
     }
     h += '</div>';
 
-    /* ── ③ 십성 · 격국 · 올해 운세 ───────────────────────────── */
-    h += '<h2 class="sec-title"><span class="num">3</span>십성 · 격국 · 올해 운세</h2>';
+    /* ── ③ 십성 · 격국 ─────────────────────────────────────── */
+    h += '<h2 class="sec-title"><span class="num">3</span>십성 · 격국</h2>';
     h += '<div class="grid c2">';
 
     /* 십성 분포 */
@@ -10466,8 +10847,13 @@ var DOHWA_SAJU_PULI = {
       }).join('') + '</ul></div>';
     }
 
-    /* 올해 운세 */
-    h += '<div class="card" style="margin-top:14px"><h3>' + thisYear + '년 운세 포인트</h3>';
+    /* ── ④ 원국 관계 풀이 ──────────────────────────────────── */
+    h += '<h2 class="sec-title"><span class="num">4</span>원국 합·충·형·파·해 — 이 사주에 걸린 관계</h2>';
+    h += puliNatalRelationsHtml(r);
+
+    /* ── ⑤ 올해 운세 포인트 ────────────────────────────────── */
+    h += '<h2 class="sec-title"><span class="num">5</span>' + thisYear + '년 운세 포인트</h2>';
+    h += '<div class="card"><h3>' + thisYear + '년 ' + (seunItem ? seunItem.pillar.ganjiHangul + '(' + seunItem.pillar.ganjiHanja + ')' : '') + ' 한 해</h3>';
     if (seunItem) {
       h += '<div class="pill-row">' +
         '<span class="chip solid">세운 ' + esc(seunItem.pillar.ganjiHangul) + ' (' + esc(seunItem.pillar.ganjiHanja) + ')</span>' +
@@ -10487,7 +10873,8 @@ var DOHWA_SAJU_PULI = {
     h += '</div>';
 
     /* 꼬리 — 일주는 기본값이라는 안내 */
-    h += '<p class="mini-note" style="margin:14px 2px 0;line-height:1.65">사주풀이는 일주 60편과 사주 기초 개념(오행·천간·십성·편중·신강약)을 명식 계산 결과에 맞춰 펼친 것입니다. ' +
+    h += '<p class="mini-note" style="margin:14px 2px 0;line-height:1.65">사주풀이는 일주 60편, 사주 기초 개념(오행·천간·십성·편중·신강약), 명리용어(음양·오행)를 명식 계산 결과에 맞춰 펼치고, ' +
+      '끝에 원국에 걸린 합·충·형·파·해·원진·귀문을 그 사주에서 어떤 기운으로 작동하는지까지 풀어 본 것입니다. ' +
       '일주는 사주의 기본값이고, 실제 풀이는 원국 전체와 대운·세운을 함께 봅니다.</p>';
     return h;
   }
@@ -11523,6 +11910,7 @@ var DOHWA_SAJU_PULI = {
   if (typeof window !== 'undefined') {
     window.__DOHWA__ = {
       S: S,
+      A: A,
       recalc: recalc,
       renderAll: renderAll,
       setTab: function (t) { S.tab = t; renderAll(); },
