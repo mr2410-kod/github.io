@@ -1,4 +1,4 @@
-<!-- 도화 만세력 PC · 단일 파일 오프라인 빌드 · 2026-12-18 00:25 · 외부 의존성 없음 -->
+<!-- 도화 만세력 PC · 단일 파일 오프라인 빌드 · 2026-12-18 12:03 · 외부 의존성 없음 -->
 <!DOCTYPE html>
 <html lang="ko" data-theme="light">
 <head>
@@ -223,8 +223,11 @@ input:disabled, select:disabled { opacity: .5; }
 .workspace { flex: 1; overflow-y: auto; padding: 20px 26px 60px; }
 
 /* ---------- chart ---------- */
-#chartHost { padding: 16px 26px 0; }
-#chartHost:empty { display: none; }
+/* 2026-12-18: 명식표를 세 조각(#personHost 인물 카드 · #chartTopSlot 명식표 윗부분 · #chartHost 명식표 아랫부분+운 띠)으로
+   나눠 놓아 가로 여백을 세 조각에 같은 값으로 준다. 맨 위 조각에만 위 여백을 둔다. */
+#personHost { padding: 16px 26px 0; }
+#chartTopSlot, #chartHost { padding: 0 26px; }
+#personHost:empty, #chartTopSlot:empty, #chartHost:empty { display: none; }
 .chart-panel {
   background: var(--chart-bg); border: 1px solid var(--border);
   border-radius: var(--radius); box-shadow: var(--shadow);
@@ -251,7 +254,7 @@ input:disabled, select:disabled { opacity: .5; }
 .pcol .cell .tg { font-size: 10.5px; font-weight: 700; margin-top: 2px; display: block; }
 .pcol .stage-row { font-size: 10.5px; color: var(--muted); display: flex; justify-content: space-between; gap: 4px; }
 .pcol .stage-row b { color: var(--ink); font-weight: 700; }
-.pcol .hidden { font-size: 10.5px; color: var(--muted); border-top: 1px dashed var(--border); padding-top: 4px; }
+.pcol .hidden { font-size: 10.5px; color: var(--muted); }   /* 2026-12-18: 밑 점선은 지장간 아래 .chart-cut으로 옮겼다 */
 .pcol .hidden span.hs { margin-right: 5px; white-space: nowrap; cursor: pointer; }
 .pcol .hidden span.hs:hover { color: var(--primary); }
 .pcol .shinsals { display: flex; flex-wrap: wrap; gap: 3px; }
@@ -572,7 +575,9 @@ body.input-collapsed .sidebar-scroll { display: none; }
   .workspace { padding: 14px 12px 72px; }
 
   /* 명식표 — 안쪽 스크롤 대신 페이지와 함께 흐르고, 띠만 옆으로 */
-  #chartHost { padding: 12px 12px 0; max-height: none; overflow: visible; }
+  #personHost { padding: 12px 12px 0; }
+  #chartTopSlot, #chartHost { padding: 0 12px; }
+  #chartHost { max-height: none; overflow: visible; }
   .chart-panel { padding: 12px 12px 10px; margin-bottom: 12px; border-radius: 12px; }
   .chart-head { margin-bottom: 8px; }
   .chart-head h3 { font-size: 13px; }
@@ -867,7 +872,7 @@ body.input-collapsed .sidebar-scroll { display: none; }
 .pcol .shin-12 .tag { font-size: 10.5px; }
 .pcol .hidden {
   display: flex; flex-direction: column; align-items: center; gap: 1px;
-  font-size: 11px; border-top: 1px dashed var(--border); padding-top: 5px;
+  font-size: 11px;
 }
 .pcol .hidden .hs { white-space: nowrap; }
 .pcol .shinsals { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; }
@@ -995,7 +1000,7 @@ body.input-collapsed .sidebar-scroll { display: none; }
 }
 /* PC 명식표 화면: 위에서부터 제 높이를 지키고 .main만 스크롤되게(탭 줄이 찌그러지던 문제) */
 @media (min-width: 1025px) {
-  .topbar, .tabs, #chartHost, .workspace { flex: 0 0 auto; }
+  .topbar, .tabs, #personHost, #chartTopSlot, #chartHost, .workspace { flex: 0 0 auto; }
 }
 
 /* ==================================================================
@@ -1212,13 +1217,18 @@ body.sheet-open { overflow: hidden; }
   .stage {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 178px;
-    grid-template-rows: auto auto;
+    grid-template-rows: auto;
     column-gap: 16px;
     align-items: start;
     padding: 16px 20px 0 26px;
   }
-  .stage #chartHost { grid-column: 1; grid-row: 1; padding: 0; min-width: 0; }
-  .stage > .workspace { grid-column: 1; grid-row: 2; min-width: 0; padding: 18px 0 60px; }
+  /* 2026-12-18: 왼쪽 칸을 .stage-left로 묶어 [인물 카드 · 고정 명식표 윗부분 · 명식표 아랫부분·운 띠 · 탭 내용]을
+     한 줄로 세운다. #chartTopSlot이 .stage-left(탭 내용까지 품은 긴 상자) 안에서 sticky로 붙어,
+     스크롤해도 지장간 밑 점선까지가 화면 위에 고정된다. */
+  .stage-left { grid-column: 1; grid-row: 1; min-width: 0; }
+  .stage #personHost, .stage #chartTopSlot, .stage #chartHost { padding: 0; min-width: 0; overflow: visible; }
+  .stage #chartTopSlot { position: sticky; top: 0; z-index: 16; }
+  .stage-left > .workspace { min-width: 0; padding: 18px 0 60px; }
   .stage > .tabs {
     grid-column: 2; grid-row: 1 / span 2;
     align-self: start;
@@ -1426,6 +1436,254 @@ table.tbl.hc-tbl td.hc-mean { font-size: 12px; color: var(--muted); line-height:
   table.tbl.hc-tbl td.hc-mean { font-size: 11.4px; }
 }
 
+
+/* ==================================================================
+   2026-12-18 명식표 윗줄·아랫줄 분리 — 지장간·12운성·12신살 자리 맞바꿈 + 스크롤 고정
+   · 기둥 순서: 기둥머리 → 간지 → 천간 십성 → 천간·지지 블록 → 지지 십성 → 지장간
+               → (지장간 밑 점선 .chart-cut) → 12운성 → 12신살 → 기타 신살
+   · 윗줄(.chart-fixed)은 PC(≥1025px)에서 #chartTopSlot의 sticky로 화면 위에 고정되고,
+     아랫줄(.chart-panel)과 그 아래 운 띠·탭 내용은 그 밑으로 스크롤된다.
+   · 좁은 화면(≤1024px)에서는 세 조각이 document 순서대로 이어져 예전처럼 한 장으로 보인다.
+   ================================================================== */
+
+/* 1) 아랫줄 스트립(.chart-strip-low) — 위의 .chart-strip 규칙을 그대로 옮긴 것 */
+.chart-strip-low { display: flex; gap: 8px; align-items: stretch; overflow-x: auto; padding-bottom: 2px; }
+
+.chart-strip-low .fortune-group { display: flex; gap: 6px; flex: 0 0 auto; }
+
+.chart-strip-low .divider { width: 1px; background: var(--border-strong); margin: 4px 4px; flex: 0 0 auto; }
+
+.chart-strip-low > .pcol { flex: 1 1 0; min-width: 120px; }
+
+.chart-strip-low .fortune-group .pcol {
+  flex: 0 0 auto; width: 86px; min-width: 0; padding: 6px 5px 7px; gap: 3px;
+}
+
+.chart-strip-low .fortune-group .pcol .phead { font-size: 10px; }
+
+.chart-strip-low .fortune-group .pcol .phead .sub { font-size: 9px; }
+
+.chart-strip-low .fortune-group .pcol .cell { padding: 3px 4px; }
+
+.chart-strip-low .fortune-group .pcol .cell .hanja { font-size: 19px; }
+
+.chart-strip-low .fortune-group .pcol .cell .hangul { font-size: 9.5px; }
+
+.chart-strip-low .fortune-group .pcol .cell .tg { font-size: 9px; margin-top: 1px; }
+
+.chart-strip-low .fortune-group .pcol .stage-row { font-size: 9px; }
+
+.chart-strip-low .fortune-group .pcol .hidden { font-size: 9px; padding-top: 3px; }
+
+.chart-strip-low .fortune-group .pcol .shinsals { flex-direction: column; align-items: flex-start; }
+
+.chart-strip-low .fortune-group .pcol .tag { font-size: 8.5px; padding: 1px 3px; }
+
+.chart-strip-low .fortune-group .pcol .empty-ix { font-size: 9.5px; padding: 8px 0; }
+
+@media (max-width: 960px) {
+  .chart-strip-low { gap: 6px; padding-bottom: 6px; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; }
+  .chart-strip-low > .pcol, .chart-strip-low .fortune-group .pcol { scroll-snap-align: start; }
+  .chart-strip-low > .pcol { flex: 0 0 98px; min-width: 98px; padding: 7px 6px 8px; }
+  .chart-strip-low .fortune-group .pcol { width: 78px; }
+  .chart-strip-low .fortune-group .pcol .cell .hanja { font-size: 18px; }
+}
+
+@media (max-width: 400px) {
+  .chart-strip-low > .pcol { flex: 0 0 92px; min-width: 92px; }
+  .chart-strip-low .fortune-group .pcol { width: 72px; }
+}
+
+@media (max-width: 960px) {
+  .chart-strip-low { gap: 5px; }
+  .chart-strip-low > .pcol { order: 1; flex: 0 0 calc((100% - 15px) / 4); min-width: 0; padding: 7px 5px 8px; gap: 4px; }
+  .chart-strip-low .divider { order: 2; margin: 4px 1px; }
+  .chart-strip-low .fortune-group { order: 3; gap: 5px; }
+  .chart-strip-low .fortune-group .pcol { flex: 0 0 76px; width: 76px; }
+}
+
+@media (max-width: 400px) {
+  .chart-strip-low .fortune-group .pcol { flex: 0 0 70px; width: 70px; }
+}
+
+@media (min-width: 601px) and (max-width: 960px) {
+  .chart-strip-low > .pcol { flex: 0 0 112px; min-width: 112px; }
+  .chart-strip-low .fortune-group .pcol { flex: 0 0 82px; width: 82px; }
+}
+
+@media (max-width: 960px) {
+  .chart-strip-low { gap: 5px; }
+}
+
+.chart-strip-low.has-fortune {
+  display: grid;
+  align-items: stretch;
+  gap: 6px;
+  overflow: visible;
+  padding-bottom: 0;
+}
+
+.chart-strip-low.has-fortune .fortune-group { display: contents; }
+
+.chart-strip-low.has-fortune > .pcol,
+.chart-strip-low.has-fortune .fortune-group .pcol {
+  /* grid 칸 폭은 위 grid-template-columns가 정한다 — 예전 flex 기준 폭을 모두 걷어낸다 */
+  width: auto; min-width: 0; max-width: none;
+  flex: 0 1 auto; flex-basis: auto;
+}
+
+@media (max-width: 960px) {
+  .chart-strip-low.has-fortune .pcol .phead { column-gap: 4px; justify-content: center; }
+}
+
+.chart-strip-low.has-fortune .fortune-group .pcol { order: 1; }
+
+.chart-strip-low.has-fortune .divider { order: 2; }
+
+.chart-strip-low.has-fortune > .pcol { order: 3; }
+
+.chart-strip-low.has-fortune .divider {
+  flex: 0 0 auto; width: 1px; margin: 3px 1px; background: var(--border-strong); align-self: stretch;
+}
+
+.chart-strip-low.has-fortune .pcol .phead { flex-wrap: wrap; column-gap: 5px; justify-content: space-between; }
+
+.chart-strip-low.has-fortune .pcol .cell.blk { max-width: 100%; }
+
+.chart-strip-low.has-fortune[data-cols="5"] .pcol .phead,
+.chart-strip-low.has-fortune[data-cols="6"] .pcol .phead { font-size: 10.5px; }
+
+.chart-strip-low.has-fortune[data-cols="5"] .pcol .phead .sub,
+.chart-strip-low.has-fortune[data-cols="6"] .pcol .phead .sub { font-size: 9.5px; }
+
+@media (max-width: 960px) {
+  .chart-strip-low.has-fortune { gap: 3px; }
+  .chart-strip-low.has-fortune .divider { margin: 2px 0; }
+  .chart-strip-low.has-fortune .pcol { padding: 6px 4px 7px; gap: 3px; border-radius: 9px; }
+  .chart-strip-low.has-fortune .pcol .phead { font-size: 10px; line-height: 1.25; }
+  .chart-strip-low.has-fortune .pcol .phead .sub { font-size: 9px; }
+  .chart-strip-low.has-fortune .pcol .pgj { font-size: 10px; letter-spacing: 0; }
+  .chart-strip-low.has-fortune .pcol .ptg { font-size: 9.5px; line-height: 1.2; }
+  .chart-strip-low.has-fortune .pcol .cell.blk { height: 42px; border-radius: 8px; }
+  .chart-strip-low.has-fortune .pcol .cell .hanja { font-size: 19px; }
+  .chart-strip-low.has-fortune .pcol .hidden { font-size: 9px; padding-top: 3px; }
+  .chart-strip-low.has-fortune .pcol .shin-12 .tag,
+  .chart-strip-low.has-fortune .pcol .shinsals .tag { font-size: 8.5px; padding: 1px 4px; white-space: normal; text-align: center; line-height: 1.2; }
+  .chart-strip-low.has-fortune .pcol .pill-stage { font-size: 9px; padding: 1px 5px; }
+}
+
+@media (max-width: 960px) {
+  .chart-strip-low.has-fortune[data-cols="6"] .pcol,
+  .chart-strip-low.has-fortune[data-cols="7"] .pcol { padding: 5px 3px 6px; gap: 2px; }
+  .chart-strip-low.has-fortune[data-cols="6"] .pcol .phead,
+  .chart-strip-low.has-fortune[data-cols="7"] .pcol .phead { font-size: 9.5px; }
+  .chart-strip-low.has-fortune[data-cols="6"] .pcol .phead .sub,
+  .chart-strip-low.has-fortune[data-cols="7"] .pcol .phead .sub { font-size: 8.5px; }
+  .chart-strip-low.has-fortune[data-cols="6"] .pcol .pgj,
+  .chart-strip-low.has-fortune[data-cols="7"] .pcol .pgj { font-size: 9.5px; }
+  .chart-strip-low.has-fortune[data-cols="6"] .pcol .ptg,
+  .chart-strip-low.has-fortune[data-cols="7"] .pcol .ptg { font-size: 9px; }
+  .chart-strip-low.has-fortune[data-cols="6"] .pcol .cell.blk,
+  .chart-strip-low.has-fortune[data-cols="7"] .pcol .cell.blk { height: 38px; }
+  .chart-strip-low.has-fortune[data-cols="6"] .pcol .cell .hanja,
+  .chart-strip-low.has-fortune[data-cols="7"] .pcol .cell .hanja { font-size: 17px; }
+  .chart-strip-low.has-fortune[data-cols="6"] .pcol .hidden,
+  .chart-strip-low.has-fortune[data-cols="7"] .pcol .hidden { font-size: 8.5px; }
+  .chart-strip-low.has-fortune[data-cols="6"] .pcol .shin-12 .tag,
+  .chart-strip-low.has-fortune[data-cols="7"] .pcol .shinsal .tag,
+  .chart-strip-low.has-fortune[data-cols="6"] .pcol .shinsals .tag,
+  .chart-strip-low.has-fortune[data-cols="7"] .pcol .shinsals .tag { font-size: 8px; padding: 1px 3px; }
+  .chart-strip-low.has-fortune[data-cols="6"] .pcol .pill-stage,
+  .chart-strip-low.has-fortune[data-cols="7"] .pcol .pill-stage { font-size: 8.5px; padding: 1px 4px; }
+}
+
+@media (max-width: 400px) {
+  .chart-strip-low.has-fortune[data-cols="6"] .pcol .hidden,
+  .chart-strip-low.has-fortune[data-cols="7"] .pcol .hidden { font-size: 8px; letter-spacing: -.03em; }
+  .chart-strip-low.has-fortune[data-cols="6"] .pcol .tag,
+  .chart-strip-low.has-fortune[data-cols="7"] .pcol .tag { font-size: 7.5px; padding: 1px 2px; word-break: keep-all; }
+}
+
+@media (min-width: 1025px) and (max-width: 1119px) {
+  .chart-strip-low.has-fortune .pcol .phead { font-size: 10px; }
+  .chart-strip-low.has-fortune .pcol .phead .sub { font-size: 9px; }
+  .chart-strip-low.has-fortune .pcol .pgj { font-size: 11px; }
+  .chart-strip-low.has-fortune .pcol .ptg { font-size: 10px; }
+  .chart-strip-low.has-fortune .pcol .shin-12 .tag,
+  .chart-strip-low.has-fortune .pcol .shinsals .tag { font-size: 8.5px; padding: 1px 3px; white-space: normal; line-height: 1.2; text-align: center; }
+  .chart-strip-low.has-fortune .pcol .shinsals { gap: 2px; }
+  .chart-strip-low.has-fortune .pcol .pill-stage { font-size: 9.5px; padding: 1px 6px; }
+  .chart-strip-low.has-fortune .pcol .hidden { font-size: 9.5px; }
+}
+
+
+/* 2) 좁은 화면(≤1024px): .stage-left를 풀어 세 조각과 탭·내용을 순서대로 쌓는다 (명식표 → 탭 → 내용) */
+@media (max-width: 1024px) {
+  .stage { display: flex; flex-direction: column; flex: 1 1 auto; min-width: 0; }
+  .stage-left { display: contents; }
+  #personHost { order: 1; }
+  #chartTopSlot { order: 2; }
+  #chartHost { order: 3; }
+  .stage > .tabs { order: 4; }
+  .stage .workspace { order: 5; flex: 0 0 auto; }
+}
+
+/* 3) 명식표 카드: 윗조각(.chart-fixed, 고정)과 아랫조각(.chart-panel)이 지장간 밑 점선(.chart-cut)에서 만난다 */
+.chart-fixed {
+  background: var(--chart-bg);
+  border: var(--wb-lg); border-bottom: 0;
+  border-radius: var(--radius) var(--radius) 0 0;
+  box-shadow: var(--wb-ring), var(--shadow);
+  padding: 16px 16px 0; margin: 0;
+}
+.chart-panel {
+  border-top: 0;
+  border-radius: 0 0 var(--radius) var(--radius);
+  padding: 0 16px 14px;
+}
+.chart-fixed .chart-strip { padding-bottom: 0; }
+.chart-cut {
+  height: 0; margin: 0 -16px;
+  border-top: 2px dashed var(--border-strong);
+}
+
+/* 윗줄 기둥 — 밑 경계를 지우고(점선까지 이어짐) 아래 모서리는 각지게 */
+.chart-strip > .pcol,
+.chart-strip .fortune-group .pcol {
+  border-bottom: 0; border-radius: 11px 11px 0 0; padding-bottom: 10px;
+}
+.chart-strip.has-fortune > .pcol,
+.chart-strip.has-fortune .fortune-group .pcol { border-radius: 11px 11px 0 0; }
+
+/* 아랫줄 기둥 — 위 경계 없이 점선 아래에서 시작, 아래 모서리만 둥글게 */
+.chart-strip-low > .pcol,
+.chart-strip-low .fortune-group .pcol {
+  border-top: 0; border-radius: 0 0 11px 11px; padding-top: 12px;
+}
+.chart-strip-low.has-fortune > .pcol,
+.chart-strip-low.has-fortune .fortune-group .pcol { border-radius: 0 0 11px 11px; }
+
+@media (max-width: 960px) {
+  .chart-fixed { padding: 12px 12px 0; border-radius: 12px 12px 0 0; }
+  .chart-panel { padding: 0 12px 10px; margin-bottom: 12px; border-radius: 0 0 12px 12px; }
+  .chart-strip-low > .pcol,
+  .chart-strip-low .fortune-group .pcol { padding-top: 10px; }
+  .chart-cut { margin: 0 -12px; }
+  .chart-strip > .pcol,
+  .chart-strip .fortune-group .pcol,
+  .chart-strip.has-fortune > .pcol,
+  .chart-strip.has-fortune .fortune-group .pcol { border-radius: 9px 9px 0 0; }
+  .chart-strip-low > .pcol,
+  .chart-strip-low .fortune-group .pcol,
+  .chart-strip-low.has-fortune > .pcol,
+  .chart-strip-low.has-fortune .fortune-group .pcol { border-radius: 0 0 9px 9px; }
+}
+
+/* 4) PC(≥1025px): #chartTopSlot(지장간 밑 점선까지)을 화면 위에 고정 */
+@media (min-width: 1025px) {
+  .stage #chartTopSlot { position: sticky; top: 0; z-index: 16; }
+}
+
 </style>
 </head>
 <body class="screen-input">
@@ -1571,10 +1829,17 @@ table.tbl.hc-tbl td.hc-mean { font-size: 12px; color: var(--muted); line-height:
     <!-- 2026-12-16 요청 ② — PC(>=1025px)에서는 이 .stage가 2단 grid가 되어
          왼쪽 한 칸에 원국 명식표 + 그 아래 대운·세운·월운, 그 아래(왼쪽 칸)에 탭 상세 내용,
          오른쪽 한 칸에 6개 탭(세로 메뉴)이 놓인다. 좁은 화면에서는 지금처럼 위→아래로 쌓인다. -->
+    <!-- 2026-12-18: PC 스크롤 고정(지장간 밑 점선까지)을 위해 왼쪽 칸을 .stage-left로 묶는다.
+         #personHost(인물 카드) · #chartTopSlot(명식표 윗부분 = 고정) · #chartHost(명식표 아랫부분·운 띠)가
+         차례로 놓이고 그 아래 .workspace(탭 내용)가 이어진다. 좁은 화면에서는 .stage-left가 display:contents. -->
     <div class="stage" id="stage">
-      <div id="chartHost"></div>
+      <div class="stage-left" id="stageLeft">
+        <div id="personHost"></div>
+        <div id="chartTopSlot"></div>
+        <div id="chartHost"></div>
+        <section class="workspace" id="workspace"></section>
+      </div>
       <nav class="tabs" id="tabs"></nav>
-      <section class="workspace" id="workspace"></section>
     </div>
   </main>
 </div>
@@ -9448,15 +9713,17 @@ var DOHWA_SAJU_PULI = {
 
   function roleLabel(roleKey) { return D.ROLE[roleKey].label; }
 
-  /* 사진 2 포맷 — 한 기둥을 [기둥명 · 간지 한글 · 천간 십성 · 오행 색 블록 두 개 ·
-     지지 십성 · 12운성 · 12신살 · 지장간 · 귀인·신살] 순서로 그린다. */
-  function pillarColumn(pillar, roleKey, headerSub) {
+  /* 사진 2 포맷 — 한 기둥을 [기둥명 · 간지 한글 · 천간 십성 · 오행 색 블록 두 개 · 지지 십성 ·
+     지장간 · 12운성 · 12신살 · 귀인·신살] 순서로 그린다.
+     2026-12-18 요청: 예전 [12운성 · 12신살 · 지장간] 순서에서 12운성·12신살과 지장간의 자리를
+     맞바꿨다 — 지장간이 지지 십성 바로 아래에 오고, 지장간 밑 점선(.chart-cut) 아래로 12운성·
+     12신살·기타 신살이 이어진다. 그래서 기둥을 윗부분(지장간까지)과 아랫부분(12운성부터)으로 나눠 그린다. */
+  function pillarColTop(pillar, roleKey, headerSub) {
     var fortune = ['daeun', 'seun', 'wolun'].indexOf(roleKey) >= 0;
     var out = '<div class="pcol' + (fortune ? ' fortune' : '') + '">';
     out += '<div class="phead"><span>' + roleLabel(roleKey) + '</span><span class="sub">' + (headerSub || D.ROLE[roleKey].hanjaLabel) + '</span></div>';
     if (!pillar) {
       out += '<div class="empty-ix" style="padding:10px 2px;text-align:center">시주 미상</div>';
-      out += '<div class="stage-row"><span>12운성</span><b>-</b></div>';
       out += '</div>';
       return out;
     }
@@ -9471,6 +9738,27 @@ var DOHWA_SAJU_PULI = {
       ' title="' + pillar.branch.hanja + ' ' + pillar.branch.hangul + ' · ' + D.TENGODS[pillar.branchTenGod].hangul + ' — 눌러서 해석">' +
       '<span class="hanja">' + pillar.branch.hanja + '</span></button>';
     out += '<div class="ptg oh-' + pillar.branch.el + '">' + D.TENGODS[pillar.branchTenGod].shortHangul + '</div>';
+
+    /* 지장간 — 2026-12-18부터 12운성·12신살 위(지지 십성 바로 아래)에 온다. 밑 점선은 .chart-cut */
+    out += '<div class="hidden">';
+    pillar.hiddenStems.forEach(function (hs) {
+      var idx2 = regInterp({ kind: 'tengod', role: roleKey, tenGod: hs.tenGod, isStem: false, dayMaster: S.result.dayPillar.stem });
+      out += '<span class="hs oh-' + hs.stem.el + '" data-interp-idx="' + idx2 + '">' + hs.stem.hanja + ' ' + D.TENGODS[hs.tenGod].shortHangul + '</span>';
+    });
+    out += '</div>';
+    out += '</div>';
+    return out;
+  }
+
+  /* 한 기둥의 아랫부분 — 지장간 밑 점선 아래. 12운성 → 12신살 → 기타 신살 순서. */
+  function pillarColBottom(pillar, roleKey, headerSub) {
+    var fortune = ['daeun', 'seun', 'wolun'].indexOf(roleKey) >= 0;
+    var out = '<div class="pcol' + (fortune ? ' fortune' : '') + '">';
+    if (!pillar) {
+      out += '<div class="stage-row"><span>12운성</span><b>-</b></div>';
+      out += '</div>';
+      return out;
+    }
     out += '<div class="stagerow"><span class="pill-stage" title="12운성">' + D.STAGES[pillar.twelveStage].hangul + '</span></div>';
 
     var twelve = [], others = [];
@@ -9483,13 +9771,6 @@ var DOHWA_SAJU_PULI = {
       return '<span class="tag ' + cls + '" data-interp-idx="' + idx + '">' + t.name + '</span>';
     }
     if (twelve.length) out += '<div class="shin-12">' + twelve.map(tagHtml).join('') + '</div>';
-
-    out += '<div class="hidden">';
-    pillar.hiddenStems.forEach(function (hs) {
-      var idx2 = regInterp({ kind: 'tengod', role: roleKey, tenGod: hs.tenGod, isStem: false, dayMaster: S.result.dayPillar.stem });
-      out += '<span class="hs oh-' + hs.stem.el + '" data-interp-idx="' + idx2 + '">' + hs.stem.hanja + ' ' + D.TENGODS[hs.tenGod].shortHangul + '</span>';
-    });
-    out += '</div>';
     out += '<div class="shinsals">' + others.map(tagHtml).join('') + '</div>';
     out += '</div>';
     return out;
@@ -9535,39 +9816,54 @@ var DOHWA_SAJU_PULI = {
     var showD = !!S.showDaeun, showS = !!S.showSeun, showW = !!S.showWolun;
     var anyFortune = showD || showS || showW;
     var html = renderPersonCard(r);
-    html += '<div class="chart-panel">';
+    var fcount = (showW ? 1 : 0) + (showS ? 1 : 0) + (showD ? 1 : 0);
+    var cols = 4 + fcount;
+    /* 운 기둥이 얽히면 [운 n기둥][구분선][원국 4기둥] 7칸까지 화면 폭 안에 꼭 맞게 나눈다.
+       (2026-12-16 요청: 옆으로 넘기지 않아도 다 보이게 — 칸 폭은 CSS grid가 균등하게 나눈다)
+       2026-12-18: 기둥을 윗줄(지장간까지, .chart-fixed)과 아랫줄(12운성부터, .chart-panel)로 나눠
+       같은 칸 나눔을 두 번 그린다. 아랫줄은 .chart-strip-low(칸 나눔은 .chart-strip과 같다). */
+    function stripHtml(top) {
+      var colFn = top ? pillarColTop : pillarColBottom;
+      var h = '<div class="' + (top ? 'chart-strip' : 'chart-strip-low') + (anyFortune ? ' has-fortune' : '') + '" data-cols="' + cols + '"';
+      if (anyFortune) {
+        h += ' style="grid-template-columns:repeat(' + fcount + ',minmax(0,1fr)) 1px repeat(4,minmax(0,1fr))">';
+      } else {
+        h += '>';
+      }
+      /* 누른 운만 — 원국(시·일·월·년)과 같은 방향(오른쪽 → 왼쪽)으로 대운 · 세운 · 월운을 놓는다.
+         셋 다 켜지면 [월운][세운][대운] | [시주][일주][월주][년주] 순서가 된다. */
+      if (anyFortune) {
+        h += '<div class="fortune-group">';
+        if (showW) h += colFn(wolun ? wolun.pillar : null, 'wolun', wolun ? (wolun.month + '월') : '');
+        if (showS) h += colFn(seun ? seun.pillar : null, 'seun', seun ? (seun.year + '년') : '');
+        if (showD) h += colFn(daeun ? daeun.pillar : null, 'daeun', daeun ? (daeun.startAge + '~' + daeun.endAge + '세') : '');
+        h += '</div>';
+        h += '<div class="divider"></div>';
+      }
+      h += colFn(r.hourPillar, 'hour', '時柱');
+      h += colFn(r.dayPillar, 'day', '日柱');
+      h += colFn(r.monthPillar, 'month', '月柱');
+      h += colFn(r.yearPillar, 'year', '年柱');
+      h += '</div>';
+      return h;
+    }
+
+    /* 명식표 윗부분 — 사주 명식표 제목 + 기둥 머리부터 지장간(밑 점선)까지.
+       PC(≥1025px)에서는 스크롤해도 이 부분이 화면 위에 고정된다(#chartTopSlot의 sticky). */
+    html += '<div class="chart-fixed" id="chartFixed">';
     html += '<div class="chart-head"><h3>사주 명식표 <span class="mini-note">' +
       (anyFortune
         ? '· 우측 년주 → 좌측 시주, 그 왼쪽으로 대운 → 세운 → 월운 (오른쪽에서 왼쪽으로)'
         : '· 원국만 표시 중 — 바로 아래 대운·세운·월운을 누르면 여기에 기둥으로 함께 얹힙니다') +
       '</span></h3>' +
       '<div class="legend"><span>천간·지지를 누르면 해석</span><span>·</span><span>신살·지장간도 눌러 보세요</span></div></div>';
-    var fcount = (showW ? 1 : 0) + (showS ? 1 : 0) + (showD ? 1 : 0);
-    var cols = 4 + fcount;
-    /* 운 기둥이 얹히면 [운 n기둥][구분선][원국 4기둥] 7칸까지 화면 폭 안에 꼭 맞게 나눈다.
-       (2026-12-16 요청: 옆으로 넘기지 않아도 다 보이게 — 칸 폭은 CSS grid가 균등하게 나눈다) */
-    if (anyFortune) {
-      html += '<div class="chart-strip has-fortune" data-cols="' + cols + '" style="grid-template-columns:repeat(' +
-        fcount + ',minmax(0,1fr)) 1px repeat(4,minmax(0,1fr))">';
-    } else {
-      html += '<div class="chart-strip" data-cols="4">';
-    }
-
-    /* 누른 운만 — 원국(시·일·월·년)과 같은 방향(오른쪽 → 왼쪽)으로 대운 · 세운 · 월운을 놓는다.
-       셋 다 켜지면 [월운][세운][대운] | [시주][일주][월주][년주] 순서가 된다. */
-    if (anyFortune) {
-      html += '<div class="fortune-group">';
-      if (showW) html += pillarColumn(wolun ? wolun.pillar : null, 'wolun', wolun ? (wolun.month + '월') : '');
-      if (showS) html += pillarColumn(seun ? seun.pillar : null, 'seun', seun ? (seun.year + '년') : '');
-      if (showD) html += pillarColumn(daeun ? daeun.pillar : null, 'daeun', daeun ? (daeun.startAge + '~' + daeun.endAge + '세') : '');
-      html += '</div>';
-      html += '<div class="divider"></div>';
-    }
-    html += pillarColumn(r.hourPillar, 'hour', '時柱');
-    html += pillarColumn(r.dayPillar, 'day', '日柱');
-    html += pillarColumn(r.monthPillar, 'month', '月柱');
-    html += pillarColumn(r.yearPillar, 'year', '年柱');
+    html += stripHtml(true);
+    html += '<div class="chart-cut" aria-hidden="true"></div>';
     html += '</div>';
+
+    /* 명식표 아랫부분 — 지장간 밑 점선 아래의 기둥(12운성·12신살·기타 신살) + 풋터 */
+    html += '<div class="chart-panel">';
+    html += stripHtml(false);
 
     /* 2026-12-16 추가 요청: 대운·세운·월운 띠가 명식표 바로 아래로 오면서 '명식표에 얹기' 칩 세 개는
        같은 일을 두 번 시키는 꼴이라 걷어냈다. 운 기둥이 얹혀 있을 때만 [원국만 보기] 되돌리기 버튼을 둔다. */
@@ -11307,10 +11603,25 @@ var DOHWA_SAJU_PULI = {
     REG.interp = [];
     renderTopbar();
     renderTabs();
+    var personHost = $('personHost'), topSlot = $('chartTopSlot');
+    if (personHost) personHost.innerHTML = '';
+    if (topSlot) topSlot.innerHTML = '';
     if (S.result) {
       var chartHost = $('chartHost');
       chartHost.innerHTML = renderChart();
       chartHost.style.display = '';
+      /* 2026-12-18 — PC 스크롤 고정을 위한 배치:
+         [인물 카드] → [명식표 윗부분(지장간 밑 점선까지, 고정)] → [명식표 아랫부분 · 운 띠] 순으로
+         .stage-left 바로 아래에 놓는다. 고정되는 요소의 부모(.stage-left)가 탭 내용(.workspace)까지
+         품고 있어야 스크롤하며 내용을 내릴 때 윗부분이 화면 위에 붙어 있는다. */
+      if (personHost) {
+        var cardNode = chartHost.querySelector('.person-card');
+        if (cardNode) personHost.appendChild(cardNode);
+      }
+      if (topSlot) {
+        var fixedNode = chartHost.querySelector('.chart-fixed');
+        if (fixedNode) topSlot.appendChild(fixedNode);
+      }
     } else {
       $('chartHost').innerHTML = '';
     }
@@ -11784,8 +12095,16 @@ var DOHWA_SAJU_PULI = {
     if (!window.matchMedia || !window.matchMedia('(min-width: 1025px)').matches) return;
     var ws = $('workspace'), main = document.querySelector('.main');
     if (!ws || !main) return;
+    /* 2026-12-18: 명식표 윗부분(지장간 밑 점선까지)이 화면 위에 고정되어 있으므로,
+       내용 첫머리가 그 고정 부분 바로 아래에 오도록 .main을 스크롤한다. */
+    var fixed = document.querySelector('#chartTopSlot .chart-fixed');
+    var fixedH = fixed ? fixed.getBoundingClientRect().height : 0;
     var top = ws.getBoundingClientRect().top;
-    if (top > window.innerHeight * 0.6) main.scrollTop += Math.round(top - 70);
+    var mainTop = main.getBoundingClientRect().top;
+    if (top > window.innerHeight * 0.6 || top < mainTop + fixedH + 4) {
+      var wsTopInMain = top - mainTop + main.scrollTop;
+      main.scrollTop = Math.max(0, Math.round(wsTopInMain - fixedH - 14));
+    }
   }
 
   function bindDelegates() {
@@ -11893,6 +12212,17 @@ var DOHWA_SAJU_PULI = {
     document.addEventListener('keydown', function (ev) {
       if (ev.key === 'Escape') closeInterpSheet();
     });
+
+    /* 2026-12-18: 명식표를 윗줄(.chart-strip)과 아랫줄(.chart-strip-low)로 나눴으니,
+       좁은 PC에서 옆으로 밀어 볼 일이 있을 때 두 줄의 가로 스크롤을 서로 맞춘다(scroll은 버블하지 않아 capture로 받는다). */
+    document.addEventListener('scroll', function (ev) {
+      var t = ev.target;
+      if (!t || !t.classList) return;
+      var other = null;
+      if (t.classList.contains('chart-strip')) other = document.querySelector('.chart-strip-low');
+      else if (t.classList.contains('chart-strip-low')) other = document.querySelector('.chart-strip');
+      if (other && other.scrollLeft !== t.scrollLeft) other.scrollLeft = t.scrollLeft;
+    }, true);
   }
 
   /* ---------------- boot ---------------- */
