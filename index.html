@@ -1,4 +1,4 @@
-<!-- 도화 만세력 PC · 단일 파일 오프라인 빌드 · 2026-12-18 12:03 · 외부 의존성 없음 -->
+<!-- 도화 만세력 PC · 단일 파일 오프라인 빌드 · 2026-12-18 15:02 · 외부 의존성 없음 -->
 <!DOCTYPE html>
 <html lang="ko" data-theme="light">
 <head>
@@ -570,7 +570,9 @@ body.input-collapsed .sidebar-scroll { display: none; }
   .chip { font-size: 11px; }
   .topbar .btn.tiny { padding: 5px 9px; white-space: nowrap; }
 
-  .tabs { position: sticky; top: 0; z-index: 20; padding: 0 10px; box-shadow: 0 1px 0 var(--border); }
+  /* 2026-12-18: 명식표 윗부분(#chartTopSlot)이 화면 맨 위에 고정되므로, 탭 줄은 그 바로 밑(--chart-stick-h)에 붙는다.
+     (값은 app.js syncChartStickHeight()가 재어 넣는다 — 값이 없으면 예전처럼 맨 위 0) */
+  .tabs { position: sticky; top: var(--chart-stick-h, 0px); z-index: 20; padding: 0 10px; box-shadow: 0 1px 0 var(--border); }
   .tabs button { padding: 11px 10px 9px; font-size: 12.5px; }
   .workspace { padding: 14px 12px 72px; }
 
@@ -1441,9 +1443,11 @@ table.tbl.hc-tbl td.hc-mean { font-size: 12px; color: var(--muted); line-height:
    2026-12-18 명식표 윗줄·아랫줄 분리 — 지장간·12운성·12신살 자리 맞바꿈 + 스크롤 고정
    · 기둥 순서: 기둥머리 → 간지 → 천간 십성 → 천간·지지 블록 → 지지 십성 → 지장간
                → (지장간 밑 점선 .chart-cut) → 12운성 → 12신살 → 기타 신살
-   · 윗줄(.chart-fixed)은 PC(≥1025px)에서 #chartTopSlot의 sticky로 화면 위에 고정되고,
+   · 윗줄(.chart-fixed)은 PC(≥1025px)에서는 .main 안에서, 좁은 화면(≤1024px, 폰 PWA 포함)에서는
+     창(document) 스크롤에 대해 #chartTopSlot의 sticky로 화면 위에 고정되고,
      아랫줄(.chart-panel)과 그 아래 운 띠·탭 내용은 그 밑으로 스크롤된다.
-   · 좁은 화면(≤1024px)에서는 세 조각이 document 순서대로 이어져 예전처럼 한 장으로 보인다.
+   · 좁은 화면(≤1024px)에서는 세 조각이 document 순서대로 이어져 한 장으로 보이되,
+     스크롤하면 윗조각(지장간 밑 점선까지)만 화면 위에 붙어 있고 탭 줄은 그 밑에 따라 붙는다.
    ================================================================== */
 
 /* 1) 아랫줄 스트립(.chart-strip-low) — 위의 .chart-strip 규칙을 그대로 옮긴 것 */
@@ -1617,7 +1621,11 @@ table.tbl.hc-tbl td.hc-mean { font-size: 12px; color: var(--muted); line-height:
 }
 
 
-/* 2) 좁은 화면(≤1024px): .stage-left를 풀어 세 조각과 탭·내용을 순서대로 쌓는다 (명식표 → 탭 → 내용) */
+/* 2) 좁은 화면(≤1024px): .stage-left를 풀어 세 조각과 탭·내용을 순서대로 쌓는다 (명식표 → 탭 → 내용)
+   + 2026-12-18 추가 요청(연동 웹앱·폰 PWA): 손안 화면에서도 스크롤하면 명식표 윗부분(지장간 밑 점선까지)이
+     화면 위에 고정된다. #chartTopSlot의 부모(.stage, display:contents인 .stage-left를 지나)가 탭 내용(.workspace)까지
+     품고 있어 그 끝까지 화면 맨 위(top 0)에 붙어 있는다. 바탕색을 깔아 밑으로 지나가는 내용이 모서리·옆 여백으로
+     비치지 않게 한다. z-index는 탭 줄(20)보다 낮게 두어 탭 줄이 그 바로 밑에 얹힌다. */
 @media (max-width: 1024px) {
   .stage { display: flex; flex-direction: column; flex: 1 1 auto; min-width: 0; }
   .stage-left { display: contents; }
@@ -1626,6 +1634,7 @@ table.tbl.hc-tbl td.hc-mean { font-size: 12px; color: var(--muted); line-height:
   #chartHost { order: 3; }
   .stage > .tabs { order: 4; }
   .stage .workspace { order: 5; flex: 0 0 auto; }
+  .stage #chartTopSlot { position: sticky; top: 0; z-index: 18; background: var(--bg); }
 }
 
 /* 3) 명식표 카드: 윗조각(.chart-fixed, 고정)과 아랫조각(.chart-panel)이 지장간 밑 점선(.chart-cut)에서 만난다 */
@@ -1682,6 +1691,13 @@ table.tbl.hc-tbl td.hc-mean { font-size: 12px; color: var(--muted); line-height:
 /* 4) PC(≥1025px): #chartTopSlot(지장간 밑 점선까지)을 화면 위에 고정 */
 @media (min-width: 1025px) {
   .stage #chartTopSlot { position: sticky; top: 0; z-index: 16; }
+}
+
+/* 5) 화면 높이가 아주 낮을 때(폰 가로 회전 등, 높이 480px 이하)는 손안 화면 고정을 풀어 준다 —
+   윗조각(약 220~280px) + 탭 줄이 화면을 너무 많이 가리므로 예전처럼 본문과 함께 흐르게 둔다. */
+@media (max-width: 1024px) and (max-height: 480px) {
+  .stage #chartTopSlot { position: static; }
+  .stage > .tabs { top: 0; }
 }
 
 </style>
@@ -11599,6 +11615,28 @@ var DOHWA_SAJU_PULI = {
       .every(function (k) { return String(a[k]) === String(b[k]); });
   }
 
+  /* ---------------- 명식표 윗부분 고정 높이 (2026-12-18 추가 요청 — 연동 웹앱·폰 PWA) ----------------
+     손안 화면(≤1024px)에서도 스크롤하면 명식표 윗부분(#chartTopSlot, 지장간 밑 점선까지)이 화면 위에
+     고정된다(CSS sticky). 그 바로 밑에 탭 줄(.tabs)이 따라 붙도록, 고정되는 윗부분의 실제 높이를
+     CSS 변수 --chart-stick-h로 넣어 준다. 화면이 숨겨져 있을 때(display:none)는 잴 수 없으므로
+     화면 전환·다시 그리기 뒤 다음 프레임에 한 번 더 맞춘다. */
+  function syncChartStickHeight() {
+    var root = document.documentElement;
+    if (!root || !root.style || typeof root.style.setProperty !== 'function') return;   /* 계산용 하네스처럼 DOM이 아닐 때 */
+    var slot = $('chartTopSlot');
+    var h = 0;
+    if (slot && slot.children && slot.children.length &&
+        typeof slot.getBoundingClientRect === 'function' && typeof slot.getClientRects === 'function' &&
+        slot.getClientRects().length) {
+      h = Math.ceil(slot.getBoundingClientRect().height);
+    }
+    root.style.setProperty('--chart-stick-h', h + 'px');
+  }
+  function scheduleChartStickHeight() {
+    syncChartStickHeight();
+    if (typeof window.requestAnimationFrame === 'function') window.requestAnimationFrame(syncChartStickHeight);
+  }
+
   function renderAll() {
     REG.interp = [];
     renderTopbar();
@@ -11628,6 +11666,7 @@ var DOHWA_SAJU_PULI = {
     renderWorkspace();
     renderSaved();
     renderRecent();
+    scheduleChartStickHeight();
   }
 
   /* ---------------- input form (사진 1 — 둥근 카드 4장) ---------------- */
@@ -11957,6 +11996,7 @@ var DOHWA_SAJU_PULI = {
     var sb = $('sidebarScroll');
     if (sb) sb.scrollTop = 0;
     try { window.scrollTo({ top: 0, behavior: 'auto' }); } catch (e) { }
+    scheduleChartStickHeight();
   }
 
   function backToInput() {
@@ -12235,6 +12275,14 @@ var DOHWA_SAJU_PULI = {
     fillFormFromInput();
     setScreen('input');
     recalc(false);
+    /* 명식표 윗부분 고정 높이 — 창 크기·방향·글꼴 준비가 바뀌면 다시 잰다 */
+    if (typeof window.addEventListener === 'function') {
+      window.addEventListener('resize', scheduleChartStickHeight);
+      window.addEventListener('orientationchange', scheduleChartStickHeight);
+    }
+    if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+      try { document.fonts.ready.then(scheduleChartStickHeight); } catch (e) { }
+    }
   }
 
   if (typeof window !== 'undefined') {
