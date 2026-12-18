@@ -1,4 +1,4 @@
-<!-- 도화 만세력 PC · 단일 파일 오프라인 빌드 · 2026-12-18 21:50 · 외부 의존성 없음 -->
+<!-- 도화 만세력 PC · 단일 파일 오프라인 빌드 · 2026-12-18 22:09 · 외부 의존성 없음 -->
 <!DOCTYPE html>
 <html lang="ko" data-theme="light">
 <head>
@@ -1701,46 +1701,56 @@ table.tbl.hc-tbl td.hc-mean { font-size: 12px; color: var(--muted); line-height:
 }
 
 /* ==================================================================
-   2026-12-18 추가 — 원국명식표 12운성 두 가지(천간 기준 자좌 / 일간 기준) + '12신살' 라벨
-   원문: "만세력pc버전에서 년,월,일,시주에서 천간기준 지지대비 12운성을 생성하고 원국명식표의
+   2026-12-18 추가 — 원국명식표 12운성 두 가지(일간 기준 / 천간 기준 자좌) + 12신살 태그
+   원문(1차): "만세력pc버전에서 년,월,일,시주에서 천간기준 지지대비 12운성을 생성하고 원국명식표의
          12운성/12운성을 표기해줘. 일간기준 각 지지대비 12운성을 생성하고 원국명식표의
          12신설/12신살을 표기해줘."
-   · 원국(년·월·일·시주) 아랫줄 기둥의 .stagerow(.stagerow-pair)은 두 칸: [천간 장생] [일간 양].
-     좁으면 칸마다(또는 .stage-item끼리) 줄바꿈되고, 6~7기둥 좁은 폰에서는 라벨을 값 위로 올린다.
+   원문(2차, 2026-12-18): "천간,일간 서로 자리변경. 12운성 앞글자 천간,일간글자 삭제.
+         12운성과 12운성 사이 "/"로 구분해줘. 12신살앞의 12신살글자 삭제해줘"
+   · 원국(년·월·일·시주) 아랫줄 기둥의 .stagerow(.stagerow-pair)은 두 값: [일간 기준 값] / [천간 기준(자좌) 값].
+     값 앞의 '천간'/'일간' 라벨(.stage-lab)은 지우고(설명은 각 값의 title 툴팁), 사이 구분 '/'만 .stage-sep로 둔다.
+     좁으면 줄바꿈되고, 6~7기둥 좁은 폰에서는 [/]까지 세로로 쌓아 한 칸 폭(~40px) 안에 들어가게 한다.
    · 운 기둥(대운·세운·월운)은 예전처럼 .pill-stage 하나만(일간 기준).
-   · 12신살(.shin-12)에는 작은 '12신살' 라벨(.shin-lab)을 앞에 붙여 12운성 값과 구분한다.
+   · 12신살(.shin-12)은 앞의 '12신살' 글자(.shin-lab)를 지우고 태그만 — '일지 기준' 설명은 .shin-12와
+     태그의 title 툴팁에 남긴다.
    ================================================================== */
-.pcol .stagerow-pair { flex-wrap: wrap; align-items: center; gap: 2px 6px; }
-.pcol .stage-item { display: inline-flex; align-items: center; gap: 2px; white-space: nowrap; }
-.pcol .stage-lab { font-size: 9.5px; font-weight: 700; color: var(--faint); letter-spacing: -.02em; line-height: 1; }
+.pcol .stagerow-pair { flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px 5px; }
+.pcol .stage-item { display: inline-flex; align-items: center; white-space: nowrap; }
 .pcol .stage-item .pill-stage { line-height: 1.25; }
+.pcol .stage-sep { flex: 0 0 auto; font-size: 11px; font-weight: 700; color: var(--faint); line-height: 1; }
 .pcol .shin-12 { align-items: center; }
-.pcol .shin-lab { font-size: 9.5px; font-weight: 700; color: var(--faint); letter-spacing: -.02em; white-space: nowrap; line-height: 1; }
 
+/* 폰 4기둥(390~): 두 알약과 '/'가 한 줄에 들어가도록 알약 좌우 여백·사이 간격만 줄인다 */
 @media (max-width: 960px) {
-  .pcol .stagerow-pair { gap: 1px 4px; }
-  .pcol .stage-item { gap: 1px; }
-  .pcol .stage-lab, .pcol .shin-lab { font-size: 8.5px; }
+  .pcol .stagerow-pair { gap: 1px; }
+  .pcol .stagerow-pair .pill-stage { padding: 1px 4px; }
+  .pcol .stage-sep { font-size: 9.5px; }
 }
 
 /* 운 기둥을 얹은 좁은 화면 — 원국 4기둥도 좁아지므로 두 12운성을 한 칸 안에서 더 조인다 */
 @media (max-width: 960px) {
-  .chart-strip-low.has-fortune .pcol .stagerow-pair { gap: 1px 3px; }
-  .chart-strip-low.has-fortune .pcol .stage-item { gap: 1px; }
-  .chart-strip-low.has-fortune .pcol .stage-lab,
-  .chart-strip-low.has-fortune .pcol .shin-lab { font-size: 7.5px; letter-spacing: -.03em; }
+  .chart-strip-low.has-fortune .pcol .stagerow-pair { gap: 1px; }
+  .chart-strip-low.has-fortune .pcol .stagerow-pair .pill-stage { padding: 1px 3px; }
+  .chart-strip-low.has-fortune .pcol .stage-sep { font-size: 9px; }
 }
 
-/* 6~7기둥 좁은 폰(360~430px): 라벨을 값 위에 세로로 얹어 한 칸 폭(~40px) 안에 들어가게 */
+/* 6~7기둥(운 기둥을 얹은 표): 값 두 개와 '/'를 세로로 쌓는다 — 어떤 화면 폭에서도 값이 중간에서
+   줄바꿈되지 않고 [일간 값] / [천간 값] 차례가 한눈에 읽힌다. 낱개 알약은 nowrap이라 값이 쪼개지지 않는다. */
+.chart-strip-low.has-fortune[data-cols="6"] .pcol .stagerow-pair,
+.chart-strip-low.has-fortune[data-cols="7"] .pcol .stagerow-pair { flex-direction: column; flex-wrap: nowrap; gap: 0; }
+.chart-strip-low.has-fortune[data-cols="6"] .pcol .stage-sep,
+.chart-strip-low.has-fortune[data-cols="7"] .pcol .stage-sep { font-size: 9px; line-height: .95; }
+
+/* 좁은 폰(360~400px) 4기둥: 알약 좌우 여백을 한 번 더 줄여 두 값과 '/'가 한 줄에 들어가게 */
+@media (max-width: 400px) {
+  .pcol .stagerow-pair .pill-stage { padding: 1px 3px; }
+  .pcol .stage-sep { font-size: 9px; }
+}
+
+/* 5~7기둥 좁은 폰(360~430px): 12운성 두 값과 12신살 태그를 세로로 쌓아 한 칸 폭 안에 들어가게 */
 @media (max-width: 960px) {
-  .chart-strip-low.has-fortune[data-cols="6"] .pcol .stagerow-pair,
-  .chart-strip-low.has-fortune[data-cols="7"] .pcol .stagerow-pair { flex-direction: column; flex-wrap: nowrap; gap: 1px; }
-  .chart-strip-low.has-fortune[data-cols="6"] .pcol .stage-item,
-  .chart-strip-low.has-fortune[data-cols="7"] .pcol .stage-item { flex-direction: column; gap: 0; }
-  .chart-strip-low.has-fortune[data-cols="6"] .pcol .stage-lab,
-  .chart-strip-low.has-fortune[data-cols="7"] .pcol .stage-lab,
-  .chart-strip-low.has-fortune[data-cols="6"] .pcol .shin-lab,
-  .chart-strip-low.has-fortune[data-cols="7"] .pcol .shin-lab { font-size: 7px; }
+  .chart-strip-low.has-fortune[data-cols="5"] .pcol .stagerow-pair { flex-direction: column; flex-wrap: nowrap; gap: 0; }
+  .chart-strip-low.has-fortune[data-cols="5"] .pcol .stage-sep { font-size: 9px; line-height: .95; }
   .chart-strip-low.has-fortune[data-cols="6"] .pcol .shin-12,
   .chart-strip-low.has-fortune[data-cols="7"] .pcol .shin-12 { flex-direction: column; align-items: center; gap: 1px; }
 }
@@ -9815,10 +9825,14 @@ var DOHWA_SAJU_PULI = {
      2026-12-18 요청(원문: "년,월,일,시주에서 천간기준 지지대비 12운성을 생성하고 원국명식표의
      12운성/12운성을 표기해줘. 일간기준 각 지지대비 12운성을 생성하고 원국명식표의 12신설/12신살을
      표기해줘."): 원국(년·월·일·시주) 기둥은 12운성을 두 가지로 나란히 보인다 —
-       · 천간 기준(자좌): 이 기둥 천간이 자기 지지에서 본 12운성 = E.computeTwelveStage(pillar.stem, pillar.branch)
        · 일간 기준: 일간이 이 기둥 지지에서 본 12운성 = pillar.twelveStage (예전 그대로)
+       · 천간 기준(자좌): 이 기둥 천간이 자기 지지에서 본 12운성 = E.computeTwelveStage(pillar.stem, pillar.branch)
      운 기둥(대운·세운·월운)은 요청이 원국 4주에만 해당하므로 일간 기준 12운성 하나만 둔다.
-     12신살은 지금처럼 일지 기준 결과를 쓰되, 12운성 값들과 섞이지 않도록 앞에 '12신살' 작은 라벨(.shin-lab)을 붙인다. */
+     2026-12-18 두 번째 요청(원문: "천간,일간 서로 자리변경. 12운성 앞글자 천간,일간글자 삭제.
+     12운성과 12운성 사이 \"/\"로 구분해줘. 12신살앞의 12신살글자 삭제해줘"):
+       · 두 값의 차례를 맞바꿔 일간 기준을 왼쪽, 천간 기준(자좌)을 오른쪽에 두고 사이에 '/'(.stage-sep)를 넣는다.
+       · 값 앞의 '천간'/'일간' 글자(.stage-lab)는 화면에서 지운다 — 무슨 기준인지는 각 값의 title 툴팁에만 남긴다.
+       · 12신살 줄 앞의 '12신살' 글자(.shin-lab)도 지운다 — 태그와 .shin-12의 title 툴팁만 남긴다. */
   function pillarColBottom(pillar, roleKey, headerSub) {
     var fortune = ['daeun', 'seun', 'wolun'].indexOf(roleKey) >= 0;
     var out = '<div class="pcol' + (fortune ? ' fortune' : '') + '">';
@@ -9834,11 +9848,12 @@ var DOHWA_SAJU_PULI = {
       var selfStage = E.computeTwelveStage(pillar.stem, pillar.branch);
       var dayStem = S.result.dayPillar.stem;
       out += '<div class="stagerow stagerow-pair"' +
-        ' title="12운성 두 가지 — 천간 기준 = 이 기둥 천간이 자기 지지에서 본 12운성(자좌) · 일간 기준 = 일간이 이 기둥 지지에서 본 12운성">' +
-        '<span class="stage-item stage-self" title="천간 기준 12운성(자좌) — 이 기둥 천간 ' + pillar.stem.hanja + '(' + pillar.stem.hangul + '), 자기 지지 ' + pillar.branch.hanja + '(' + pillar.branch.hangul + ') 기준">' +
-        '<span class="stage-lab">천간</span><span class="pill-stage">' + D.STAGES[selfStage].hangul + '</span></span>' +
+        ' title="12운성 두 가지 — 일간 기준 = 일간이 이 기둥 지지에서 본 12운성 · 천간 기준 = 이 기둥 천간이 자기 지지에서 본 12운성(자좌)">' +
         '<span class="stage-item stage-day" title="일간 기준 12운성 — 일간 ' + dayStem.hanja + '(' + dayStem.hangul + '), 이 기둥 지지 ' + pillar.branch.hanja + '(' + pillar.branch.hangul + ') 기준">' +
-        '<span class="stage-lab">일간</span><span class="pill-stage">' + D.STAGES[pillar.twelveStage].hangul + '</span></span>' +
+        '<span class="pill-stage">' + D.STAGES[pillar.twelveStage].hangul + '</span></span>' +
+        '<span class="stage-sep" aria-hidden="true">/</span>' +
+        '<span class="stage-item stage-self" title="천간 기준 12운성(자좌) — 이 기둥 천간 ' + pillar.stem.hanja + '(' + pillar.stem.hangul + '), 자기 지지 ' + pillar.branch.hanja + '(' + pillar.branch.hangul + ') 기준">' +
+        '<span class="pill-stage">' + D.STAGES[selfStage].hangul + '</span></span>' +
         '</div>';
     }
 
@@ -9846,13 +9861,15 @@ var DOHWA_SAJU_PULI = {
     A.computeShinsalsForPillar(pillar, S.result).forEach(function (t) {
       (t.isTwelveShinsal ? twelve : others).push(t);
     });
-    function tagHtml(t) {
+    function tagHtml(t, title) {
       var cls = t.tone === 'AUSPICIOUS' ? 'ausp' : (t.tone === 'CAUTION' ? 'caut' : '');
       var idx = regInterp({ kind: 'shinsal', role: roleKey, name: t.name, isTwelveShinsal: !!t.isTwelveShinsal });
-      return '<span class="tag ' + cls + '" data-interp-idx="' + idx + '">' + t.name + '</span>';
+      return '<span class="tag ' + cls + '" data-interp-idx="' + idx + '"' + (title ? ' title="' + title + '"' : '') + '>' + t.name + '</span>';
     }
-    /* 2026-12-18: 12신살 줄 앞에 '12신살' 라벨 — 12운성(천간/일간)과 구분 */
-    if (twelve.length) out += '<div class="shin-12"><span class="shin-lab" title="12신살 — 일지 기준">12신살</span>' + twelve.map(tagHtml).join('') + '</div>';
+    /* 2026-12-18 두 번째 요청: 앞의 '12신살' 글자(.shin-lab)는 지우고 태그만 — 일지 기준이라는 설명은 툴팁(title)에 남긴다 */
+    if (twelve.length) out += '<div class="shin-12" title="12신살 — 일지 기준">' + twelve.map(function (t) {
+      return tagHtml(t, '12신살 — 일지 기준');
+    }).join('') + '</div>';
     out += '<div class="shinsals">' + others.map(tagHtml).join('') + '</div>';
     out += '</div>';
     return out;
