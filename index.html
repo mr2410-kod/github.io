@@ -1,4 +1,4 @@
-<!-- 도화 만세력 PC · 단일 파일 오프라인 빌드 · 2026-12-18 22:09 · 외부 의존성 없음 -->
+<!-- 도화 만세력 PC · 단일 파일 오프라인 빌드 · 2026-12-19 18:07 · 외부 의존성 없음 -->
 <!DOCTYPE html>
 <html lang="ko" data-theme="light">
 <head>
@@ -1331,6 +1331,14 @@ body.sheet-open { overflow: hidden; }
 .puli-more[open] summary::before { content: '▾ '; }
 .puli-more .puli-list { margin-top: 9px; }
 .puli-actions { margin-top: 12px; }
+
+/* 2026-12-19 — 일주론 기본 성향 안내(사주풀이 ① 일주 풀이 카드 끝 · 60갑자 탭 글 끝 · 좌법·인종법 탭 글 끝) */
+.disclaimer {
+  margin: 16px 0 0; padding-top: 11px; border-top: 1px dashed var(--border-strong);
+  font-size: 13px; line-height: 1.7; color: var(--muted); word-break: keep-all;
+}
+.ij-disclaimer { margin: 16px 2px 0; }
+.jw-disclaimer { margin: 16px 2px 0; }
 
 .puli-els { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
 .puli-el { display: grid; grid-template-columns: 20px 58px minmax(0, 1fr) 34px; align-items: center; gap: 8px; font-size: 12.4px; }
@@ -9568,6 +9576,11 @@ var DOHWA_SAJU_PULI = {
   var STORE_SAVED = 'dohwa.manseryeok.pc.profiles.v1';
   var STORE_THEME = 'dohwa.manseryeok.pc.theme.v1';
 
+  /* 2026-12-19 요청 — 일주 풀이는 기본 성향 안내 문구.
+     같은 날 이용수 님 지적으로 '연애' 낱말을 빼고 '일주론'만 남겼다.
+     '🔮 사주풀이' ① 일주 풀이 카드 끝 · '60갑자' 탭 글 끝 · '좌법·인종법' 탭 글 끝에 한 번씩만 둔다. */
+  var ILJU_DISCLAIMER = '본 일주론은 기본 성향 참고용이며, 천간·지지 전체 조합에 따라 다르게 해석될 수 있어요.';
+
   var TABS = [
     /* 2026-12-16 요청: '해석' 탭·상단 '해석' 버튼을 지우고, 첫 탭이자 기본 활성 탭을 '음양오행'으로 옮겼다.
        (천간·지지 글자를 누르면 예전처럼 해석이 뜨지만, 탭 대신 아래에서 올라오는 해석 시트로 보여 준다.) */
@@ -10472,6 +10485,7 @@ var DOHWA_SAJU_PULI = {
 
     if (!rec) {
       h += '<div class="card"><p class="mini-note" style="margin:0">' + esc(key) + ' 일주의 좌법·인종법 원문을 찾지 못했습니다.</p></div>';
+      h += '<p class="disclaimer jw-disclaimer">' + ILJU_DISCLAIMER + '</p>';
       return h;
     }
     jwabeopBlocks(rec.text).forEach(function (b) {
@@ -10489,6 +10503,7 @@ var DOHWA_SAJU_PULI = {
       }
       h += '</div>';
     });
+    h += '<p class="disclaimer jw-disclaimer">' + ILJU_DISCLAIMER + '</p>';
     return h;
   }
 
@@ -10633,6 +10648,7 @@ var DOHWA_SAJU_PULI = {
     h += '</div>';
 
     h += ilju60Article(rec);
+    h += '<p class="disclaimer ij-disclaimer">' + ILJU_DISCLAIMER + '</p>';
     h += '<p class="mini-note ij-foot">미니앱 ‘60갑자 일주 노트’의 ' + esc(rec.ju) + ' 원문을 그대로 옮겼습니다. ' +
       '도표 그림은 미니앱 60갑자 일주 노트에 있습니다.</p>';
     return h;
@@ -11087,6 +11103,7 @@ var DOHWA_SAJU_PULI = {
     } else {
       h += '<p class="mini-note" style="margin:0">이 일주의 노트를 찾지 못했습니다.</p>';
     }
+    h += '<p class="disclaimer puli-disclaimer">' + ILJU_DISCLAIMER + '</p>';
     h += '</div>';
 
     /* ── ② 일간·오행 분포와 균형 ─────────────────────────────── */
