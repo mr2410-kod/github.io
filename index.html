@@ -1995,7 +1995,11 @@ table.tbl.hc-tbl td.hc-mean { font-size: 12px; color: var(--muted); line-height:
   font-size: 12.5px; color: var(--muted); line-height: 1.6; margin-bottom: 11px;
 }
 .pa-sample { margin-left: auto; white-space: nowrap; }
-.pa-form { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px 12px; align-items: end; }
+/* 2026-12-24 이용수 님 요청 — 상대방 정보를 한 줄에: 성별(체크박스) · 이름 · 생년월일 · 시간 · 양력/음력(체크박스) */
+.pa-form { display: grid; grid-template-columns: auto minmax(88px, 0.95fr) minmax(104px, 1.05fr) minmax(72px, 0.75fr) auto; gap: 10px 12px; align-items: end; }
+.pa-f-cks .pa-cks { display: flex; align-items: center; gap: 10px; min-height: 36px; }
+.pa-ck { font-size: 13px; gap: 5px; }
+.pa-ck .box { width: 20px; height: 20px; border-radius: 5px; font-size: 12px; }
 .pa-f { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .pa-f > span { font-size: 11px; font-weight: 700; color: var(--muted); }
 .pa-chk { grid-column: 1 / -1; display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--muted); cursor: pointer; }
@@ -2237,7 +2241,7 @@ body.rpt-lb-open { overflow: hidden; }
   .rpt-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .rpt-gal { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .rm-body { grid-template-columns: minmax(0, 230px) minmax(0, 1fr); }
-  .pa-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pa-form { grid-template-columns: auto minmax(0, 1.1fr) minmax(0, 1.2fr) minmax(0, 0.8fr) auto; gap: 8px 10px; }
 }
 
 /* 손안 화면 */
@@ -13889,16 +13893,18 @@ var DOHWA_JEONGMI27_IMG = {"01":"data:image/webp;base64,UklGRmqtAABXRUJQVlA4IF6t
     h += '<div class="pa-head">위쪽 내 사주에 상대방 원국을 더해 두 사람 표지와 관계 요약을 만듭니다.';
     h += '<button type="button" class="btn tiny pa-sample" data-rpt="partner-fill">홍길순 예시 넣기</button></div>';
     h += '<div class="pa-form">';
-    h += '<label class="pa-f"><span>이름 (선택)</span><input type="text" id="rptPName" data-rptf="name" value="' + esc(p.name) + '" placeholder="예: 홍길순" autocomplete="off"></label>';
-    h += '<div class="pa-f"><span>양력/음력</span><div class="seg pa-seg">' +
-      '<button type="button" data-rpt="pcal" data-v="SOLAR" class="' + (p.cal === 'SOLAR' ? 'on' : '') + '">양력</button>' +
-      '<button type="button" data-rpt="pcal" data-v="LUNAR" class="' + (p.cal === 'LUNAR' ? 'on' : '') + '">음력</button>' +
+    /* 2026-12-24 이용수 님 요청 — 한 줄에 [성별 체크박스] 이름 · 생년월일 · 시간 [양력/음력 체크박스] /
+       성별과 양력·음력은 왼쪽 입력란처럼 체크박스 모양(.chk)으로. */
+    h += '<div class="pa-f pa-f-cks"><span>성별</span><div class="pa-cks">' +
+      '<button type="button" class="chk pa-ck' + (p.gender === 'MALE' ? ' on' : '') + '" data-rpt="pgender" data-v="MALE" aria-pressed="' + (p.gender === 'MALE') + '"><span class="box"></span>남성</button>' +
+      '<button type="button" class="chk pa-ck' + (p.gender !== 'MALE' ? ' on' : '') + '" data-rpt="pgender" data-v="FEMALE" aria-pressed="' + (p.gender !== 'MALE') + '"><span class="box"></span>여성</button>' +
       '</div></div>';
-    h += '<label class="pa-f"><span>생년월일 (8자리)</span><input type="text" id="rptPDate" data-rptf="date" inputmode="numeric" maxlength="8" value="' + esc(p.date) + '" placeholder="예: 19870924" autocomplete="off"></label>';
-    h += '<label class="pa-f"><span>출생 시각 (4자리)</span><input type="text" id="rptPTime" data-rptf="time" inputmode="numeric" maxlength="4" value="' + esc(p.time) + '" placeholder="예: 2210"' + (p.unk ? ' disabled' : '') + ' autocomplete="off"></label>';
-    h += '<div class="pa-f"><span>성별</span><div class="seg pa-seg">' +
-      '<button type="button" data-rpt="pgender" data-v="MALE" class="' + (p.gender === 'MALE' ? 'on' : '') + '">남성</button>' +
-      '<button type="button" data-rpt="pgender" data-v="FEMALE" class="' + (p.gender !== 'MALE' ? 'on' : '') + '">여성</button>' +
+    h += '<label class="pa-f pa-f-name"><span>이름 (선택)</span><input type="text" id="rptPName" data-rptf="name" value="' + esc(p.name) + '" placeholder="예: 홍길순" autocomplete="off"></label>';
+    h += '<label class="pa-f pa-f-date"><span>생년월일 (8자리)</span><input type="text" id="rptPDate" data-rptf="date" inputmode="numeric" maxlength="8" value="' + esc(p.date) + '" placeholder="예: 19870924" autocomplete="off"></label>';
+    h += '<label class="pa-f pa-f-time"><span>출생 시각 (4자리)</span><input type="text" id="rptPTime" data-rptf="time" inputmode="numeric" maxlength="4" value="' + esc(p.time) + '" placeholder="예: 2210"' + (p.unk ? ' disabled' : '') + ' autocomplete="off"></label>';
+    h += '<div class="pa-f pa-f-cks"><span>양력/음력</span><div class="pa-cks">' +
+      '<button type="button" class="chk pa-ck' + (p.cal !== 'LUNAR' ? ' on' : '') + '" data-rpt="pcal" data-v="SOLAR" aria-pressed="' + (p.cal !== 'LUNAR') + '"><span class="box"></span>양력</button>' +
+      '<button type="button" class="chk pa-ck' + (p.cal === 'LUNAR' ? ' on' : '') + '" data-rpt="pcal" data-v="LUNAR" aria-pressed="' + (p.cal === 'LUNAR') + '"><span class="box"></span>음력</button>' +
       '</div></div>';
     h += '<label class="pa-chk"><input type="checkbox" id="rptPUnk" data-rptf="unk"' + (p.unk ? ' checked' : '') + '> 시간 모름 (세 기둥으로 계산)</label>';
     h += '</div>';
