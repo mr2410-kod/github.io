@@ -1958,6 +1958,32 @@ table.tbl.hc-tbl td.hc-mean { font-size: 12px; color: var(--muted); line-height:
 .rp-prices .pp b { font-size: 13.5px; color: var(--primary-ink); }
 .rp-full { font-size: 10.5px; color: var(--faint); }
 
+/* 선택한 상품 상세 설명 (2026-12-24 추가) */
+.rpt-detail {
+  margin-top: 10px; padding: 14px 17px 14px; min-width: 0;
+  border: 1px solid var(--border); border-left: 3px solid var(--brass); border-radius: var(--radius);
+  background: var(--card); box-shadow: var(--shadow);
+}
+.rd-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; }
+.rd-pick { font-size: 10px; font-weight: 800; letter-spacing: .04em; color: var(--brass); }
+.rd-name { font-size: 15px; font-weight: 800; color: var(--ink); }
+.rd-meta { font-size: 11px; font-weight: 700; color: var(--faint); }
+.rd-price { margin-left: auto; font-size: 12px; font-weight: 700; color: var(--primary-ink); }
+.rd-price s { margin-left: 6px; font-weight: 500; color: var(--faint); }
+.rd-intro { margin: 8px 0 0; font-size: 12.5px; line-height: 1.75; color: var(--ink); word-break: keep-all; }
+.rd-cols { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 10px 20px; margin-top: 11px; }
+.rd-col { min-width: 0; }
+.rd-col h4 { margin: 0 0 6px; font-size: 11.5px; font-weight: 800; letter-spacing: .02em; color: var(--brass); }
+.rd-col ul, .rd-col ol { margin: 0; padding-left: 17px; font-size: 12px; line-height: 1.72; color: var(--muted); word-break: keep-all; }
+.rd-col li { margin: 1px 0; }
+.rd-note { margin: 9px 0 0; padding: 7px 10px; border-radius: 8px; background: var(--bg-2); font-size: 11.5px; line-height: 1.65; color: var(--muted); word-break: keep-all; }
+.rd-how { margin: 8px 0 0; font-size: 11.5px; line-height: 1.65; color: var(--muted); word-break: keep-all; }
+.rd-how b { margin-right: 6px; color: var(--ink); }
+@media (max-width: 720px) {
+  .rd-cols { grid-template-columns: 1fr; }
+  .rd-price { margin-left: 0; }
+}
+
 /* 상대방 입력 */
 .rpt-partner {
   border: 1px solid var(--border); border-radius: var(--radius); background: var(--card);
@@ -13192,6 +13218,24 @@ var DOHWA_JEONGMI27_IMG = {"01":"data:image/webp;base64,UklGRmqtAABXRUJQVlA4IF6t
       key: 'p1', no: 1, kind: 'single', name: '2027 나의 사주분석리포트', short: '2027 사주분석',
       pages: 37, store: 19000, kmong: 23000, full: 24900,
       desc: '2027 정미년 세운과 12개월 월운, 일진 캘린더, 영역별 운세 5장까지 담은 연간 완결판',
+      detail: {
+        intro: '생년월일시로 원국 8글자(연·월·일·시)와 대운·세운을 직접 계산해 쓴 37쪽 연간 완결판입니다. 2027 정미년 세운부터 12개월 월운·일진 캘린더, 영역별 운세 5장까지 한 해의 흐름을 달별로 담았습니다.',
+        forWho: [
+          '2027년 한 해의 흐름을 달별로 미리 짚어 보고 싶은 분',
+          '사업·직장·연애·건강·자식운을 영역별로 나눠 보고 싶은 분',
+          '대운과 세운이 어떻게 겹치는지 궁금한 분'
+        ],
+        toc: [
+          'PREMIUM 금박 표지 · 한눈에 보는 원국 카드',
+          '2027 정미년(丁未年) 세운 운세',
+          '2월 임인월 ~ 2028년 1월 계축월 · 12개월 월운 (달마다 애정운 포함)',
+          '12개월 일진 캘린더',
+          '영역별 운세 5장 — 사업운 · 직장운 · 연애 · 건강 · 자식운',
+          '조심해야 할 달 · 실천 체크리스트'
+        ],
+        note: '학생·임관 등 상황에 맞춰 영역을 바꿔 쓸 수 있어요(예: 학업·진로, 임관·커리어).',
+        how: '이름(선택)·생년월일시(양력/음력)·출생 시각·성별·직업(선택)·받을 이메일을 보내 주세요. 출생 시각을 모르면 ‘모름’으로 삼주까지 계산합니다.'
+      },
       cover: { title: ['2027년 정미년 운세'], sub: '나의 사주 완결판 · 원국 8글자 맞춤판' },
       coverLines: ['일주·십성·대운·세운·12개월 월운', '영역별 운세 — 사업·직장·애정·건강·자식'],
       samples: [
@@ -13206,6 +13250,29 @@ var DOHWA_JEONGMI27_IMG = {"01":"data:image/webp;base64,UklGRmqtAABXRUJQVlA4IF6t
       key: 'p2', no: 2, kind: 'single', name: '나의 사주·개운 종합 리포트', short: '사주·개운 종합',
       pages: 13, store: 12900, kmong: 16000, full: 14900,
       desc: '타고난 성향과 그릇, 오행 균형, 색·소품·생활 개운법을 한 권으로',
+      detail: {
+        intro: '타고난 성향과 그릇, 오행의 균형, 부족한 기운을 채우는 색·소품·루틴 개운법을 한 권(13쪽)에 담았습니다. 2027년 운세만 보는 것으로 부족하다면 — 내 원국 8글자로 보는 종합 개운 리포트입니다.',
+        forWho: [
+          '내 사주가 어떤 성향인지 제대로 알고 싶은 분',
+          '2027년을 앞두고 기운을 채우는 습관(색·소품·루틴)을 정하고 싶은 분',
+          '사주 풀이를 종이에 적어 두고 천천히 곁에 두고 싶은 분'
+        ],
+        toc: [
+          '한눈에 보는 원국 카드 — 4주 8글자·오행·키워드',
+          '타고난 성향과 기질',
+          '타고난 그릇과 직업·적성',
+          '오행 균형 & 필요한 기운',
+          '색상·옷차림·소품·인테리어 개운',
+          '식습관·운동·휴식·하루 루틴',
+          '대운 — 8칸 대운표 읽기',
+          '2027 정미년 세운 & 12개월 흐름 (좋은 달·주의할 달)',
+          '2027 계절별 개운법',
+          '관계·협업 — 나의 파트너와 주의할 선택',
+          '실천 체크리스트 & 30일 루틴',
+          '맺음말 — 계산 근거(진태양시·절기 기준)'
+        ],
+        how: '이름(선택)·생년월일시(양력/음력)·출생 시각·성별·직업(선택)·받을 이메일을 보내 주세요.'
+      },
       cover: { title: ['나의 사주 · 개운 종합'], sub: '원국 8글자로 보는 타고난 성향과 개운법' },
       coverLines: ['원국 카드 · 성향과 기질 · 그릇과 적성', '색·소품·인테리어·식습관·계절 개운법'],
       samples: []
@@ -13214,6 +13281,23 @@ var DOHWA_JEONGMI27_IMG = {"01":"data:image/webp;base64,UklGRmqtAABXRUJQVlA4IF6t
       key: 'p3', no: 3, kind: 'single', name: '2027 이직·창업 분석리포트', short: '이직·창업',
       pages: 11, store: 11900, kmong: 14000, full: 13900,
       desc: '이직·창업·계약 점수와 12개월 타이밍 신호등, 시기별 실천 조언',
+      detail: {
+        intro: '이직·창업·계약을 앞둔 분을 위한 2027 정미년 타이밍 분석서(11쪽). 원국 8글자와 대운·세운으로 이직 점수·창업 점수·계약 점수, 월별 좋은 달·주의할 달, 시기별 실천 조언을 짚어 줍니다.',
+        forWho: [
+          '올해 이직이나 창업을 고민하는 분',
+          '계약·투자 시기를 가늠하고 싶은 분',
+          '좋은 달과 조심할 달을 달력에 표시해 두고 싶은 분'
+        ],
+        toc: [
+          'PREMIUM 금박 표지',
+          '한눈에 보는 원국 카드 (명식표·오행 분포)',
+          '타고난 그릇 — 잘 맞는 일 · 창업/직장 적합도',
+          '2027 핵심 타이밍 카드 — 이직 점수 · 창업 점수 · 계약 점수, BEST 시기',
+          '12개월 타이밍 신호등 · 월별 점수',
+          '시기별 실천 조언 & 체크리스트'
+        ],
+        how: '이름(선택)·생년월일시(양력/음력)·출생 시각·성별·직업·직종(선택)·받을 이메일을 보내 주세요. 직업을 적어 주시면 그 일에 맞춘 조언이 더 구체해집니다.'
+      },
       cover: { title: ['2027 이직 · 창업 분석'], sub: '원국 8글자로 보는 이직·창업 타이밍' },
       coverLines: ['이직·창업·계약 점수와 BEST 시기', '12개월 타이밍 신호등 · 실천 체크리스트'],
       samples: [
@@ -13228,6 +13312,23 @@ var DOHWA_JEONGMI27_IMG = {"01":"data:image/webp;base64,UklGRmqtAABXRUJQVlA4IF6t
       key: 'p4', no: 4, kind: 'single', name: '우리 아이 공부·진로 리포트', short: '아이 공부·진로',
       pages: 11, store: 12900, kmong: 16000, full: 14900,
       desc: '아이의 학습 성향과 공부법, 진로 적성, 부모의 말 걸기까지',
+      detail: {
+        intro: '아이의 생년월일시로 원국 8글자를 풀어 학습 성향·공부법·잘 맞는 과목/활동·진로 적성·2027년 흐름을 정리한 11쪽 리포트입니다. 부모가 어떻게 말해 주면 좋은지, 칭찬·주의 포인트까지 담았습니다.',
+        forWho: [
+          '우리 아이에게 잘 맞는 공부법을 알고 싶은 부모님',
+          '진로·적성을 일찍부터 살펴보고 싶은 분',
+          '아이에게 어떻게 말해 주면 좋을지 고민하는 분'
+        ],
+        toc: [
+          'PREMIUM 금박 표지 · 원국 카드 (명식표·오행 분포·키워드)',
+          '학습 성향 — 집중력과 공부 리듬',
+          '공부 방법 — 25분 루틴·과목별 팁',
+          '타고난 그릇 · 직업·적성',
+          '2027 정미년 세운 · 12개월 흐름',
+          '부모 대화법 — 칭찬·주의 포인트와 실천 조언'
+        ],
+        how: '아이 이름 또는 이니셜(선택)·생년월일과 출생 시각·양력/음력·성별을 보내 주세요.'
+      },
       cover: { title: ['우리 아이', '공부 · 진로 리포트'], sub: '원국 8글자로 보는 우리 아이 성향과 진로' },
       coverLines: ['학습 성향 · 집중 루틴 · 과목별 팁', '타고난 그릇 · 진로 적성 · 부모 대화법'],
       samples: [
@@ -13242,6 +13343,24 @@ var DOHWA_JEONGMI27_IMG = {"01":"data:image/webp;base64,UklGRmqtAABXRUJQVlA4IF6t
       key: 'p5', no: 5, kind: 'pair', name: '사주 궁합 리포트', short: '사주 궁합',
       pages: 12, store: 16900, kmong: 21000, full: 19900,
       desc: '두 사람의 일간·배우자궁·원국 상호작용과 오행 보완, 2027 함께의 흐름',
+      detail: {
+        intro: '두 사람의 생년월일시로 각각 원국 8글자를 계산해 일간·배우자궁·원국 상호작용·오행 보완·2027 정미년 흐름까지 맞춘 궁합 리포트(12쪽)입니다.',
+        forWho: [
+          '연인·부부·썸 관계를 사주로 깊이 들여다보고 싶은 분',
+          '서로의 오행이 어떻게 보완되는지 알고 싶은 분',
+          '2027년 두 사람의 흐름을 함께 보고 싶은 분'
+        ],
+        toc: [
+          'PREMIUM 금박 표지 · 두 사람의 원국 명식표',
+          '한눈에 보는 궁합 카드 (영역별 별점·관계 배지)',
+          '일간 관계 · 배우자궁 · 원국 상호작용 표 (천간 4 · 지지 8)',
+          '오행 보완 — 함께 채워 주는 기운',
+          '2027 정미년 두 사람의 흐름 (대운·세운)',
+          '영역별 풀이 — 연애·결혼생활·재물·소통·개운법 · 조심할 달'
+        ],
+        note: '한 사람 정보만 알고 있으면 ‘부분 궁합’으로도 만들어 드립니다.',
+        how: '두 사람의 이름(선택)·생년월일시(양력/음력, 시간 모르면 ‘모름’)·성별·관계(연인·부부·썸 등)를 보내 주세요.'
+      },
       cover: { title: ['사주 궁합 리포트'], sub: '원국 8글자로 보는 두 사람 · 2027 정미년' },
       coverLines: ['일간 · 배우자궁 · 원국 상호작용 · 오행 보완', '2027 정미년 두 사람의 흐름과 조심할 달'],
       samples: [
@@ -13256,6 +13375,24 @@ var DOHWA_JEONGMI27_IMG = {"01":"data:image/webp;base64,UklGRmqtAABXRUJQVlA4IF6t
       key: 'p6', no: 6, kind: 'pair', name: '직장·사업 협업리포트', short: '직장·사업 협업',
       pages: 8, store: 9900, kmong: 12000, full: 11900,
       desc: '동료·상사·동업 파트너와의 관계, 역할 분담과 소통 주의점',
+      detail: {
+        intro: '직장 동료·상사·부하·동업 파트너와의 궁합을 본 8쪽 리포트입니다. 천간·지지 관계, 역할 분담, 함께 잘 맞는 일, 소통 시 주의점, 2027년 함께의 흐름을 담았습니다.',
+        forWho: [
+          '동업·협업 파트너와 잘 맞는지 알고 싶은 분',
+          '상사·부하와의 소통 포인트를 알고 싶은 분',
+          '역할 분담을 어떻게 나누면 좋을지 고민하는 분'
+        ],
+        toc: [
+          'PREMIUM 금박 표지',
+          '한눈에 보는 직장 시너지 카드 — 총점·역할 적합도·오행 밸런스·관계 배지',
+          '천간·지지 관계 · 일 스타일 비교 (丙剋庚·火剋金 등)',
+          '추천 역할 분담표 — 돈·계약·영업·관리',
+          '함께 잘 맞는 일 · 소통 주의점',
+          '2027 정미년 계약·사업 타이밍 — 좋은 달·조심할 달 12개월 표'
+        ],
+        note: '상대 정보는 아는 만큼이면 돼요 — ① 생년월일시(풀버전) ② 생일만(삼주) ③ 일주만(일주 궁합) ④ 모름(「내 사주로 보는 인연 가이드」).',
+        how: '본인 생년월일시·성별·직업과 상대의 관계(동료·상사·부하·동업·거래처) 및 아는 만큼의 정보를 보내 주세요.'
+      },
       cover: { title: ['직장 · 사업 협업리포트'], sub: '원국 8글자로 보는 동료·동업 궁합' },
       coverLines: ['천간·지지 관계 · 일 스타일 비교', '역할 분담 · 소통 주의점 · 2027 타이밍'],
       samples: [
@@ -13667,6 +13804,30 @@ var DOHWA_JEONGMI27_IMG = {"01":"data:image/webp;base64,UklGRmqtAABXRUJQVlA4IF6t
       h += '<div class="rp-full">정가 ' + won(p.full) + '원 · 오픈 특가 ~' + OPEN_UNTIL + '</div>';
       h += '</button>';
     });
+    h += '</div>';
+    h += detailHtml(product(RS.pick));
+    return h;
+  }
+
+  /* 2026-12-24 이용수 님 요청 — 상품을 고르면(클릭하면) 그 상품의 상세 설명을 바로 아래에 보여 준다. */
+  function detailHtml(p) {
+    var d = p.detail || {};
+    var h = '<div class="rpt-detail" id="rptDetail">';
+    h += '<div class="rd-head"><span class="rd-pick">선택한 상품</span>' +
+      '<span class="rd-name">' + esc(p.name) + '</span>' +
+      '<span class="rd-meta">' + p.pages + '쪽 · ' + (p.kind === 'pair' ? '2인' : '1인') + ' · PDF</span>' +
+      '<span class="rd-price">스토어 ' + won(p.store) + '원 · 크몽 ' + won(p.kmong) + '원 <s>정가 ' + won(p.full) + '원</s></span></div>';
+    h += '<p class="rd-intro">' + esc(d.intro || p.desc) + '</p>';
+    h += '<div class="rd-cols">';
+    h += '<div class="rd-col"><h4>이런 분께</h4><ul>';
+    (d.forWho || []).forEach(function (x) { h += '<li>' + esc(x) + '</li>'; });
+    h += '</ul></div>';
+    h += '<div class="rd-col"><h4>구성 · ' + p.pages + '쪽</h4><ol>';
+    (d.toc || []).forEach(function (x) { h += '<li>' + esc(x) + '</li>'; });
+    h += '</ol></div>';
+    h += '</div>';
+    if (d.note) h += '<p class="rd-note">' + esc(d.note) + '</p>';
+    h += '<p class="rd-how"><b>주문 안내</b>' + esc(d.how || '') + ' 결제 후 네이버 톡톡(또는 크몽 메시지)으로 보내 주시면 영업일 1~2일 안에 맞춤 PDF로 보내 드립니다.</p>';
     h += '</div>';
     return h;
   }
