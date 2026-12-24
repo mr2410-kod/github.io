@@ -10549,8 +10549,9 @@ var DOHWA_JEONGMI27_IMG = {"01":"data:image/webp;base64,UklGRmqtAABXRUJQVlA4IF6t
     if (r.timeBoundaryWarning) {
       html += '<div class="notice" style="margin-top:8px">' + esc(r.timeBoundaryWarning) + '</div>';
     }
-    /* 명식표 카드 바로 아래(탭 줄 위)에 대운·세운·월운 띠를 둔다 */
-    html += fortuneSelectors();
+    /* 명식표 카드 바로 아래(탭 줄 위)에 대운·세운·월운 띠를 둔다
+       2026-12-24 이용수 님 요청 — 「맞춤 리포트」 탭을 보고 있을 때는 이 대운·세운·월운 칸을 뺀다. */
+    if (S.tab !== 'report') html += fortuneSelectors();
     return html;
   }
 
