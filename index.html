@@ -1867,6 +1867,9 @@ table.tbl.hc-tbl td.hc-mean { font-size: 12px; color: var(--muted); line-height:
    금박 표지만 테마와 무관하게 먹빛+금색으로 고정한다(실제 리포트 표지와 같은 결).
    ================================================================== */
 .rpt { display: flex; flex-direction: column; gap: 13px; max-width: 1080px; min-width: 0; }
+/* 2026-12-24 이용수 님 요청 — 맞춤 리포트 글자색을 더 진하게 */
+.rpt { --muted: #3c362c; --faint: #6b6456; }
+[data-theme="dark"] .rpt { --muted: #d8d1c2; --faint: #b3ab9c; }
 
 /* 머리 */
 .rpt-head {
