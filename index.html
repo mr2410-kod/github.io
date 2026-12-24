@@ -14119,7 +14119,8 @@ var DOHWA_JEONGMI27_IMG = {"01":"data:image/webp;base64,UklGRmqtAABXRUJQVlA4IF6t
     var partner = (p.kind === 'pair' && RS.pResult) ? RS.pResult : null;
     var h = '<div class="rpt">';
     h += headHtml();
-    h += mineHtml(mine);
+    /* 2026-12-24 이용수 님 요청 — 명식표 위에 이미 원국이 보이므로 「내 사주 · 자동 연결」 칸은 맞춤 리포트 페이지에서 뺀다.
+       (사주가 아직 없을 때의 안내·버튼은 아래 표지와 맛보기 영역의 빈 안내가 그대로 맡는다.) */
     h += productsHtml();
     if (p.kind === 'pair') h += partnerHtml(mine, partner);
     h += previewHtml(p, mine, partner);
