@@ -2175,8 +2175,13 @@ table.tbl.hc-tbl td.hc-mean { font-size: 12px; color: var(--muted); line-height:
 .rpt-lb[hidden] { display: none; }
 .rpt-lb-backdrop { position: absolute; inset: 0; }
 .rpt-lb-box { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; max-width: 100%; }
+/* 2026-12-24 이용수 님 요청 — 크게 보기에서 + 크게 / − 작게 확대·축소 */
+.rpt-lb-stage {
+  display: flex; max-width: 94vw; max-height: 76vh; overflow: auto; border-radius: 8px;
+  -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+}
 .rpt-lb-img {
-  display: block; max-width: min(94vw, 720px); max-height: 88vh; width: auto; height: auto;
+  display: block; margin: auto; max-width: min(94vw, 720px); max-height: 76vh; width: auto; height: auto;
   border-radius: 8px; background: #fff; box-shadow: 0 12px 40px rgba(0,0,0,.55);
 }
 .rpt-lb-cap { font-size: 12px; color: rgba(255,255,255,.86); }
@@ -2190,6 +2195,16 @@ table.tbl.hc-tbl td.hc-mean { font-size: 12px; color: var(--muted); line-height:
 .rpt-lb-nav:hover:not(:disabled) { border-color: var(--brass); color: #f0d28a; }
 .rpt-lb-nav:disabled { opacity: .35; cursor: default; }
 .rpt-lb-num { min-width: 54px; text-align: center; font-size: 13.5px; font-weight: 800; color: #f0d28a; font-variant-numeric: tabular-nums; }
+.rpt-lb-gap { width: 1px; height: 24px; background: rgba(255,255,255,.28); margin: 0 2px; }
+.rpt-lb-zoomv { min-width: 48px; text-align: center; font-size: 13px; font-weight: 800; color: #f0d28a; font-variant-numeric: tabular-nums; }
+.rpt-lb-z { padding: 0 12px; }
+@media (max-width: 560px) {
+  .rpt-lb-navbar { gap: 6px; }
+  .rpt-lb-gap { display: none; }
+  .rpt-lb-nav { padding: 0 10px; font-size: 12px; }
+  .rpt-lb-num { min-width: 40px; font-size: 12.5px; }
+  .rpt-lb-zoomv { min-width: 38px; font-size: 12px; }
+}
 .rpt-thumb .th-cap .th-no {
   display: inline-block; margin-right: 5px; padding: 1px 6px; border-radius: 999px;
   background: var(--brass-soft); color: #7a560b; font-size: 10px; font-weight: 800; font-variant-numeric: tabular-nums;
@@ -2451,16 +2466,21 @@ body.rpt-lb-open { overflow: hidden; }
   <img class="jm-lb-img" id="jmLightboxImg" alt="">
 </div>
 <!-- 2026-12-24 — 「📄 맞춤 리포트」 탭: 익명 샘플 속지 크게 보기 (쪽수 표시 · 이전 장 · 다음 장) -->
+<!-- 2026-12-24 — 「📄 맞춤 리포트」 탭: 익명 샘플 속지 크게 보기 (쪽수 표시 · 이전 장 · 다음 장 · 크게/작게 보기) -->
 <div class="rpt-lb" id="rptLightbox" hidden>
   <div class="rpt-lb-backdrop" data-rpt="lb-close"></div>
   <button type="button" class="rpt-lb-close" data-rpt="lb-close" aria-label="샘플 크게 보기 닫기">✕ 닫기</button>
   <div class="rpt-lb-box">
-    <img class="rpt-lb-img" id="rptLbImg" alt="">
+    <div class="rpt-lb-stage" id="rptLbStage"><img class="rpt-lb-img" id="rptLbImg" alt=""></div>
     <span class="rpt-lb-cap" id="rptLbCap"></span>
     <div class="rpt-lb-navbar">
       <button type="button" class="rpt-lb-nav" id="rptLbPrev" data-rpt="lb-prev" aria-label="이전 장 보기">‹ 이전 장</button>
       <span class="rpt-lb-num" id="rptLbNum">1 / 1</span>
       <button type="button" class="rpt-lb-nav" id="rptLbNext" data-rpt="lb-next" aria-label="다음 장 보기">다음 장 ›</button>
+      <span class="rpt-lb-gap" aria-hidden="true"></span>
+      <button type="button" class="rpt-lb-nav rpt-lb-z" id="rptLbOut" data-rpt="lb-zoom-out" aria-label="작게 보기">− 작게</button>
+      <span class="rpt-lb-zoomv" id="rptLbZoom">100%</span>
+      <button type="button" class="rpt-lb-nav rpt-lb-z" id="rptLbIn" data-rpt="lb-zoom-in" aria-label="크게 보기">+ 크게</button>
     </div>
   </div>
 </div>
@@ -14147,6 +14167,53 @@ var DOHWA_JEONGMI27_IMG = {"01":"data:image/webp;base64,UklGRmqtAABXRUJQVlA4IF6t
     var p = product(RS.pick);
     return (p && p.samples) ? p.samples : [];
   }
+  /* 2026-12-24 이용수 님 요청 — 크게 보기에서 확대(+)·축소(-) 버튼(과 +/− 키). 100% ~ 300%, 25%씩. */
+  var LB_ZOOM_MIN = 1, LB_ZOOM_MAX = 3, LB_ZOOM_STEP = 0.25;
+  function lbSetZoomLabels(z) {
+    var zv = document.getElementById('rptLbZoom');
+    var out = document.getElementById('rptLbOut');
+    var inn = document.getElementById('rptLbIn');
+    if (zv) zv.textContent = Math.round(z * 100) + '%';
+    if (out) out.disabled = z <= LB_ZOOM_MIN + 0.001;
+    if (inn) inn.disabled = z >= LB_ZOOM_MAX - 0.001;
+  }
+  function lbApplyZoom(rebase) {
+    var img = document.getElementById('rptLbImg');
+    if (!img) return;
+    var z = RS.lbZoom || 1;
+    lbSetZoomLabels(z);
+    if (z <= LB_ZOOM_MIN + 0.001) {
+      img.style.width = ''; img.style.maxWidth = ''; img.style.maxHeight = ''; img.style.height = '';
+      RS.lbBaseW = 0;
+      return;
+    }
+    if (rebase || !RS.lbBaseW) {
+      img.style.width = ''; img.style.maxWidth = ''; img.style.maxHeight = '';
+      var w = img.getBoundingClientRect ? img.getBoundingClientRect().width : 0;
+      if (!w) return; /* 아직 로드 전 — img load 이벤트가 다시 호출한다 */
+      RS.lbBaseW = Math.round(w);
+    }
+    img.style.maxWidth = 'none'; img.style.maxHeight = 'none';
+    img.style.height = 'auto';
+    img.style.width = Math.round(RS.lbBaseW * z) + 'px';
+  }
+  function zoomLb(delta) {
+    var lb = document.getElementById('rptLightbox');
+    if (!lb || lb.hidden) return;
+    var z = RS.lbZoom || 1;
+    var nz = Math.round((z + delta) / LB_ZOOM_STEP) * LB_ZOOM_STEP;
+    if (nz < LB_ZOOM_MIN) nz = LB_ZOOM_MIN;
+    if (nz > LB_ZOOM_MAX) nz = LB_ZOOM_MAX;
+    nz = Math.round(nz * 100) / 100;
+    if (nz === z) return;
+    RS.lbZoom = nz;
+    lbApplyZoom(false);
+    var st = document.getElementById('rptLbStage');
+    if (st) {
+      if (nz > 1) { st.scrollTop = 0; st.scrollLeft = Math.max(0, Math.round((st.scrollWidth - st.clientWidth) / 2)); }
+      else { st.scrollTop = 0; st.scrollLeft = 0; }
+    }
+  }
   function showLb() {
     var lb = document.getElementById('rptLightbox');
     var img = document.getElementById('rptLbImg');
@@ -14161,7 +14228,11 @@ var DOHWA_JEONGMI27_IMG = {"01":"data:image/webp;base64,UklGRmqtAABXRUJQVlA4IF6t
     var i = (((RS.lbIdx || 0) % n) + n) % n;
     RS.lbIdx = i;
     var s = list[i];
-    img.src = s.src;
+    if (!img.__rptZoomBound) {
+      img.__rptZoomBound = true;
+      img.addEventListener('load', function () { lbApplyZoom(true); });
+    }
+    if (img.getAttribute('src') !== s.src) img.src = s.src;
     img.alt = s.cap || '';
     if (capEl) capEl.textContent = s.cap || '';
     if (numEl) numEl.textContent = (i + 1) + ' / ' + n;
@@ -14169,6 +14240,7 @@ var DOHWA_JEONGMI27_IMG = {"01":"data:image/webp;base64,UklGRmqtAABXRUJQVlA4IF6t
     if (nextEl) nextEl.disabled = (n < 2);
     lb.hidden = false;
     if (document.body.classList) document.body.classList.add('rpt-lb-open');
+    lbApplyZoom(true);
   }
   function openLb(src, cap, alt, idx) {
     var list = lbList();
@@ -14179,6 +14251,8 @@ var DOHWA_JEONGMI27_IMG = {"01":"data:image/webp;base64,UklGRmqtAABXRUJQVlA4IF6t
     }
     RS.lbList = list;
     RS.lbIdx = i;
+    RS.lbZoom = 1;
+    RS.lbBaseW = 0;
     showLb();
   }
   function stepLb(delta) {
@@ -14193,6 +14267,9 @@ var DOHWA_JEONGMI27_IMG = {"01":"data:image/webp;base64,UklGRmqtAABXRUJQVlA4IF6t
     if (!lb || !img) return;
     lb.hidden = true;
     img.removeAttribute('src');
+    RS.lbZoom = 1;
+    RS.lbBaseW = 0;
+    img.style.width = ''; img.style.maxWidth = ''; img.style.maxHeight = ''; img.style.height = '';
     if (document.body.classList) document.body.classList.remove('rpt-lb-open');
   }
 
@@ -14256,6 +14333,8 @@ var DOHWA_JEONGMI27_IMG = {"01":"data:image/webp;base64,UklGRmqtAABXRUJQVlA4IF6t
     if (act === 'lb-close') { closeLb(); return; }
     if (act === 'lb-prev') { stepLb(-1); return; }
     if (act === 'lb-next') { stepLb(1); return; }
+    if (act === 'lb-zoom-in') { zoomLb(LB_ZOOM_STEP); return; }
+    if (act === 'lb-zoom-out') { zoomLb(-LB_ZOOM_STEP); return; }
     if (act === 'store' || act === 'kmong') {
       toast((act === 'store' ? '스마트스토어' : '크몽') + ' — ' + URL_NOTE);
       return;
@@ -14285,6 +14364,12 @@ var DOHWA_JEONGMI27_IMG = {"01":"data:image/webp;base64,UklGRmqtAABXRUJQVlA4IF6t
       stepLb(ev.key === 'ArrowRight' ? 1 : -1);
       ev.preventDefault();
       return;
+    }
+    if (lbEl && !lbEl.hidden && (ev.key === '+' || ev.key === '=')) {
+      zoomLb(LB_ZOOM_STEP); ev.preventDefault(); return;
+    }
+    if (lbEl && !lbEl.hidden && (ev.key === '-' || ev.key === '_')) {
+      zoomLb(-LB_ZOOM_STEP); ev.preventDefault(); return;
     }
     if (ev.key === 'Enter' && ev.target && ev.target.getAttribute && ev.target.getAttribute('data-rptf')) {
       ev.preventDefault();
