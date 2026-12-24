@@ -13954,7 +13954,7 @@ var DOHWA_JEONGMI27_IMG = {"01":"data:image/webp;base64,UklGRmqtAABXRUJQVlA4IF6t
   }
 
   function previewHtml(p, a, b) {
-    var h = '<h3 class="rpt-sec"><span class="num">3</span>표지와 맛보기 <span class="sec-sub">' + esc(p.name) + ' · ' + p.pages + '쪽</span></h3>';
+    var h = '<h3 class="rpt-sec"><span class="num">' + (p.kind === 'pair' ? 3 : 2) + '</span>표지와 맛보기 <span class="sec-sub">' + esc(p.name) + ' · ' + p.pages + '쪽</span></h3>';
     if (!a || (p.kind === 'pair' && !b)) {
       h += '<div class="rpt-empty">';
       if (!a) {
@@ -14073,7 +14073,7 @@ var DOHWA_JEONGMI27_IMG = {"01":"data:image/webp;base64,UklGRmqtAABXRUJQVlA4IF6t
   }
 
   function galleryHtml(p) {
-    var h = '<h3 class="rpt-sec"><span class="num">4</span>익명 샘플 속지 <span class="sec-sub">가상 인물(홍길동·홍길순) 기준</span></h3>';
+    var h = '<h3 class="rpt-sec"><span class="num">' + (p.kind === 'pair' ? 4 : 3) + '</span>익명 샘플 속지 <span class="sec-sub">가상 인물(홍길동·홍길순) 기준</span></h3>';
     if (!p.samples.length) {
       h += '<div class="rpt-ph"><div class="ph-t">익명 샘플 속지 준비 중</div>' +
         '<div class="ph-s">이 상품은 실명이 들어가지 않은 속지를 새로 뽑은 뒤 이 자리에 올립니다. ' +
@@ -14093,7 +14093,7 @@ var DOHWA_JEONGMI27_IMG = {"01":"data:image/webp;base64,UklGRmqtAABXRUJQVlA4IF6t
   }
 
   function orderHtml(p) {
-    var h = '<h3 class="rpt-sec"><span class="num">5</span>주문하기 <span class="sec-sub">로컬 시안 · 실제 결제는 연결되지 않았습니다</span></h3>';
+    var h = '<h3 class="rpt-sec"><span class="num">' + (p.kind === 'pair' ? 5 : 4) + '</span>주문하기 <span class="sec-sub">로컬 시안 · 실제 결제는 연결되지 않았습니다</span></h3>';
     h += '<div class="rpt-order">';
     h += '<div class="ro-sum">';
     h += '<div class="ro-name">' + esc(p.name) + ' <span>' + p.pages + '쪽 · ' + (p.kind === 'pair' ? '2인' : '1인') + '</span></div>';
